@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foil Gear Reviews — The Foil Garage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --orange: #F5820A;
+    --orange-light: #FF9D2E;
+    --orange-dim: rgba(245,130,10,0.12);
+    --blue-deep: #1A3A6B;
+    --blue-bright: #3A8BC8;
+    --ink: #0D1B2A;
+    --ink-mid: #152235;
+    --ink-soft: #1E3048;
+    --salt: #F2EEE6;
+    --salt-mid: #D8D0C2;
+    --muted: #7A8EA8;
+    --white: #FFFFFF;
+    --gutter: clamp(0.75rem, 2.5vw, 2rem);
+  }
+  html, body { width: 100%; margin: 0; padding: 0; overflow-x: hidden; scroll-behavior: smooth; }
+  body { font-family: 'Nunito', sans-serif; background: var(--ink); color: var(--salt); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    padding: 0.75rem var(--gutter);
+    background: rgba(13,27,42,0.97);
+    border-bottom: 1px solid rgba(245,130,10,0.2);
+    box-sizing: border-box;
+  }
+  .nav-logo img { height: 52px; width: auto; display: block; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.12em;
+    color: var(--muted); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+  .nav-cta {
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.95rem; letter-spacing: 0.12em;
+    color: var(--ink); background: var(--orange); padding: 0.6rem 1.4rem;
+    text-decoration: none; border-radius: 2px; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--orange-light); }
+
+  /* HERO */
+  .page-hero {
+    background: var(--ink-mid); border-bottom: 1px solid rgba(245,130,10,0.1);
+    padding: 4rem var(--gutter) 3rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(58,139,200,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(58,139,200,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .page-hero::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+  }
+  .page-label {
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.8rem; letter-spacing: 0.25em;
+    color: var(--orange); display: flex; align-items: center; justify-content: center;
+    gap: 0.75rem; margin-bottom: 0.75rem; position: relative; z-index: 1;
+  }
+  .page-label::before, .page-label::after { content: ''; display: block; width: 2rem; height: 2px; background: var(--orange); }
+  .page-hero h1 {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1; letter-spacing: 0.04em; color: var(--white);
+    position: relative; z-index: 1; margin-bottom: 1rem;
+  }
+  .page-hero h1 span { color: var(--orange); }
+  .page-hero p {
+    font-size: 1.05rem; font-weight: 300; color: var(--muted);
+    max-width: 640px; margin: 0 auto; line-height: 1.75;
+    position: relative; z-index: 1;
+  }
+
+  /* CREDIBILITY BAR */
+  .cred-bar {
+    background: var(--blue-deep);
+    border-top: 2px solid var(--orange); border-bottom: 2px solid var(--orange);
+    padding: 1.25rem var(--gutter);
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; text-align: center;
+  }
+  .cred-item { display: flex; flex-direction: column; gap: 0.2rem; }
+  .cred-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+    color: var(--orange); line-height: 1; letter-spacing: 0.04em;
+  }
+  .cred-label { font-size: 0.72rem; color: var(--salt-mid); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+
+  /* MAIN */
+  .main { padding: 4rem var(--gutter); max-width: 1400px; margin: 0 auto; }
+
+  /* PHILOSOPHY BOX */
+  .philosophy {
+    background: var(--ink-mid); border: 1px solid rgba(245,130,10,0.15);
+    border-radius: 4px; padding: 2.5rem; margin-bottom: 3rem;
+    position: relative; overflow: hidden;
+  }
+  .philosophy::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--blue-bright));
+  }
+  .philosophy-inner { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
+  .philosophy-icon {
+    font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: var(--orange);
+    opacity: 0.3; line-height: 1; user-select: none;
+  }
+  .philosophy h3 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.06em;
+    color: var(--white); margin-bottom: 0.6rem;
+  }
+  .philosophy p { font-size: 0.92rem; color: var(--muted); line-height: 1.75; }
+  .philosophy p strong { color: var(--salt); font-weight: 600; }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.8rem; letter-spacing: 0.25em;
+    color: var(--orange); display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-label::before { content: ''; display: block; width: 1.5rem; height: 2px; background: var(--orange); }
+
+  /* REVIEW CARDS */
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem; margin-bottom: 3rem;
+  }
+  .review-card {
+    background: var(--ink-mid); border: 1px solid rgba(245,130,10,0.12);
+    border-radius: 4px; overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: border-color 0.25s, transform 0.2s;
+    text-decoration: none; color: inherit;
+  }
+  .review-card:hover { border-color: rgba(245,130,10,0.5); transform: translateY(-3px); }
+  .review-card-header {
+    background: var(--ink-soft); padding: 1.5rem;
+    border-bottom: 1px solid rgba(245,130,10,0.1);
+    display: flex; justify-content: space-between; align-items: flex-start;
+    position: relative;
+  }
+  .review-card-header::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--orange);
+  }
+  .review-brand {
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.75rem; letter-spacing: 0.2em;
+    color: var(--orange); text-transform: uppercase; margin-bottom: 0.4rem;
+  }
+  .review-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.04em;
+    color: var(--white); line-height: 1.1;
+  }
+  .review-arrow {
+    font-size: 1.2rem; color: var(--orange); opacity: 0.6;
+    transition: opacity 0.2s, transform 0.2s;
+    margin-top: 0.25rem; flex-shrink: 0; margin-left: 1rem;
+  }
+  .review-card:hover .review-arrow { opacity: 1; transform: translateX(4px); }
+  .review-card-body { padding: 1.5rem; flex: 1; }
+  .review-card-body p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+  .review-tag {
+    display: inline-block; margin-top: 1rem;
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.7rem; letter-spacing: 0.15em;
+    color: var(--orange); background: var(--orange-dim);
+    border: 1px solid rgba(245,130,10,0.2); padding: 0.25rem 0.65rem; border-radius: 2px;
+  }
+
+  /* FEATURED CARD - full width */
+  .review-card.featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+  .review-card.featured .review-card-header {
+    flex: 0 0 320px; flex-direction: column; justify-content: center;
+    border-bottom: none; border-right: 1px solid rgba(245,130,10,0.1);
+  }
+  .review-card.featured .review-title { font-size: 2rem; }
+  .review-card.featured .review-card-body { display: flex; flex-direction: column; justify-content: center; }
+  .review-card.featured .review-card-body p { font-size: 0.95rem; }
+
+  /* COMING SOON CARD */
+  .review-card.coming-soon {
+    opacity: 0.6; cursor: default; pointer-events: none;
+  }
+  .review-card.coming-soon .review-card-header::before { background: var(--muted); }
+  .coming-badge {
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.7rem; letter-spacing: 0.15em;
+    color: var(--ink); background: var(--muted); padding: 0.2rem 0.6rem; border-radius: 2px;
+    flex-shrink: 0; margin-left: 1rem; height: fit-content; margin-top: 0.25rem;
+  }
+
+  /* INDEPENDENCE STATEMENT */
+  .independence {
+    background: var(--ink-mid); border: 1px solid rgba(58,139,200,0.15);
+    border-radius: 4px; padding: 2rem 2.5rem;
+    display: flex; align-items: center; gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  .independence-icon { font-size: 2.5rem; flex-shrink: 0; }
+  .independence p { font-size: 0.9rem; color: var(--muted); line-height: 1.75; font-style: italic; }
+  .independence p strong { color: var(--salt); font-style: normal; font-weight: 600; }
+
+  /* CTA */
+  .cta-block {
+    background: var(--ink-mid); border: 1px solid rgba(245,130,10,0.2);
+    border-radius: 4px; padding: 3rem; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-block::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--orange);
+  }
+  .cta-block h2 {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.8rem, 3vw, 2.5rem);
+    letter-spacing: 0.04em; color: var(--white); margin-bottom: 0.75rem;
+  }
+  .cta-block p { font-size: 0.95rem; color: var(--muted); max-width: 500px; margin: 0 auto 2rem; line-height: 1.7; }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.12em;
+    color: var(--ink); background: var(--orange); padding: 0.9rem 2.5rem;
+    text-decoration: none; border-radius: 2px; transition: background 0.2s, transform 0.15s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); }
+  .btn-ghost {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.12em;
+    color: var(--salt); border: 1px solid rgba(242,238,230,0.2); padding: 0.9rem 2.5rem;
+    text-decoration: none; border-radius: 2px; transition: border-color 0.2s, color 0.2s; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); border-top: 1px solid rgba(245,130,10,0.1);
+    padding: 2rem var(--gutter); display: flex; align-items: center; justify-content: space-between;
+  }
+  footer img { height: 40px; width: auto; }
+  .footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .reviews-grid { grid-template-columns: 1fr; }
+    .review-card.featured { flex-direction: column; }
+    .review-card.featured .review-card-header { flex: unset; border-right: none; border-bottom: 1px solid rgba(245,130,10,0.1); }
+    .cred-bar { grid-template-columns: 1fr; }
+    .philosophy-inner { grid-template-columns: 1fr; }
+    .philosophy-icon { display: none; }
+    .independence { flex-direction: column; gap: 1rem; text-align: center; }
+    .nav-links { display: none; }
+  }
+</style>
+<meta name="description" content="Independent foil gear reviews from The Foil Garage: FoilDrive, Appletree, Duotone, Ozone, Omen, Ensis and more. No sponsored posts.">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="nav-logo"><img src="img/logo.jpg" alt="The Foil Garage" width="78" height="52"></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="reviews.html" class="active" aria-current="page">Reviews</a></li>
+    <li><a href="reviews/foildrive-assist-max.html">FoilDrive</a></li>
+    <li><a href="demo.html">Demo</a></li>
+    <li><a href="barg.html">BARG Calc</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <a href="tel:5165151217" class="nav-cta">516-515-1217</a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="page-label">Honest Gear Reviews</div>
+  <h1>Product <span>Reviews</span></h1>
+  <p>We ride everything we sell — extensively, in real conditions, over real time. Every review here comes from genuine personal use. No press samples, no manufacturer talking points.</p>
+</div>
+
+<!-- CREDIBILITY BAR -->
+<div class="cred-bar">
+  <div class="cred-item">
+    <span class="cred-num">24+</span>
+    <span class="cred-label">Years In The Industry</span>
+  </div>
+  <div class="cred-item">
+    <span class="cred-num">100%</span>
+    <span class="cred-label">Independent Reviews</span>
+  </div>
+  <div class="cred-item">
+    <span class="cred-num">0</span>
+    <span class="cred-label">Sponsored Posts</span>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- PHILOSOPHY -->
+  <div class="philosophy">
+    <div class="philosophy-inner">
+      <div class="philosophy-icon">24</div>
+      <div>
+        <h3>Our Review Philosophy</h3>
+        <p>Before we put our name behind a product, we ride it — <strong>extensively, in real conditions, over real time.</strong> No press samples evaluated over a weekend. No manufacturer talking points. Just honest impressions from people who live and breathe this sport. If we recommend it, it's because we ride it and believe in it.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PUBLISHED REVIEWS -->
+  <div class="section-label">Published Reviews</div>
+  <div class="reviews-grid">
+
+    <!-- FEATURED: FoilDrive -->
+    <a href="reviews/foildrive-assist-max.html" class="review-card featured">
+      <div class="review-card-header">
+        <div>
+          <div class="review-brand">FoilDrive</div>
+          <div class="review-title">Assist MAX System</div>
+        </div>
+        <span class="review-arrow">→</span>
+      </div>
+      <div class="review-card-body">
+        <p>Three years of selling and riding the system that changed how people learn to foil — and how advanced riders find waves. A full review covering motor assist, mast setup, and the complete battery lineup. The most comprehensive FoilDrive Assist MAX review you'll find anywhere.</p>
+        <span class="review-tag">Full Review</span>
+        <span class="review-tag" style="margin-left:0.5rem;">+ Controller</span>
+        <span class="review-tag" style="margin-left:0.5rem;">+ LR6 Propellers</span>
+      </div>
+    </a>
+
+    <!-- Appletree Zapple-S -->
+    <a href="reviews/appletree-zapple-s.html" class="review-card">
+      <div class="review-card-header">
+        <div>
+          <div class="review-brand">Appletree</div>
+          <div class="review-title">Zapple-S 29L Trench</div>
+        </div>
+        <span class="review-arrow">→</span>
+      </div>
+      <div class="review-card-body">
+        <p>One of the most impressive FoilDrive-specific boards we've had under our feet. A deep dive into the packaging, construction, battery swap system, and on-water performance.</p>
+        <span class="review-tag">Full Review</span>
+      </div>
+    </a>
+
+    <!-- Ozone REO -->
+    <a href="reviews/ozone-reo-ultra-x-7m.html" class="review-card">
+      <div class="review-card-header">
+        <div>
+          <div class="review-brand">Ozone</div>
+          <div class="review-title">REO V7 Ultra-X 7M</div>
+        </div>
+        <span class="review-arrow">→</span>
+      </div>
+      <div class="review-card-body">
+        <p>Several months of dedicated kite foil use. A full review of why this premium wave kite turns out to be one of the finest kite foiling tools available.</p>
+        <span class="review-tag">Full Review</span>
+      </div>
+    </a>
+
+    <!-- Omen Ahi -->
+    <a href="reviews/omen-ahi-stabilizer-small.html" class="review-card">
+      <div class="review-card-header">
+        <div>
+          <div class="review-brand">Omen</div>
+          <div class="review-title">Ahi Stabilizer (Small)</div>
+        </div>
+        <span class="review-arrow">→</span>
+      </div>
+      <div class="review-card-body">
+        <p>One stabilizer swap that transformed the entire character of our Unifoil setup. A full review of what the Ahi Small actually does on the water and who it's right for.</p>
+        <span class="review-tag">Full Review</span>
+      </div>
+    </a>
+
+    <!-- Ensis Roger Parawing -->
+    <a href="reviews/ensis-roger-parawing.html" class="review-card">
+      <div class="review-card-header">
+        <div>
+          <div class="review-brand">Ensis</div>
+          <div class="review-title">Roger Parawing 3M & 4M</div>
+        </div>
+        <span class="review-arrow">→</span>
+      </div>
+      <div class="review-card-body">
+        <p>Unboxing and first impressions of both sizes. The quality behind this wing is evident from the moment it comes out of the bag — and there's already plenty to talk about before it hits the water.</p>
+        <span class="review-tag">First Impressions</span>
+      </div>
+    </a>
+
+    <!-- Kaohi INVIZ Mini -->
+    <a href="reviews/kaohi-inviz-mini-leash.html" target="_blank" class="review-card">
+      <div class="review-card-header">
+        <div>
+          <div class="review-brand">Kāohi</div>
+          <div class="review-title">INVIZ Mini Leash</div>
+        </div>
+        <span class="review-arrow">→</span>
+      </div>
+      <div class="review-card-body">
+        <p>The specialist foil leash designed specifically for FoilDrive and prone setups. A focused review of whether the INVIZ Mini lives up to its low-drag, low-profile promise.</p>
+        <span class="review-tag">Full Review</span>
+      </div>
+    </a>
+
+    <!-- Duotone D/LAB -->
+    <a href="reviews/duotone-dlab-crest-slim-monobloc.html" class="review-card">
+      <div class="review-card-header">
+        <div>
+          <div class="review-brand">Duotone</div>
+          <div class="review-title">D/LAB — Crest Wings, Slim 2.0 & Monobloc Tail S</div>
+        </div>
+        <span class="review-arrow">→</span>
+      </div>
+      <div class="review-card-body">
+        <p>The best foil setup we've ridden to date — full stop. Seven sessions on the 800 and 950 Crest front wings. The most cohesive, best-engineered foil system we've put under our feet.</p>
+        <span class="review-tag">Full Review</span>
+        <span class="review-tag" style="margin-left:0.5rem;">★★★★★ 5/5</span>
+      </div>
+    </a>
+
+    <!-- E3 Designs -->
+    <a href="reviews/e3-designs-zip-pod-foildrive.html" class="review-card">
+      <div class="review-card-header">
+        <div>
+          <div class="review-brand">E3 Designs</div>
+          <div class="review-title">Zip Pod for FoilDrive</div>
+        </div>
+        <span class="review-arrow">→</span>
+      </div>
+      <div class="review-card-body">
+        <p>An aftermarket FoilDrive accessory that promises cleaner cable management and reduced drag. We test whether it actually makes a difference on the water.</p>
+        <span class="review-tag">Full Review</span>
+      </div>
+    </a>
+
+    <!-- XSurf Pulse -->
+    <a href="reviews/xsurf-pulse-40l-trench.html" class="review-card">
+      <div class="review-card-header">
+        <div>
+          <div class="review-brand">XSurf</div>
+          <div class="review-title">Pulse 40L Trench Board</div>
+        </div>
+        <span class="review-arrow">→</span>
+      </div>
+      <div class="review-card-body">
+        <p>A 40L trench board built for FoilDrive assist riding. We put it through a full session review across conditions to see how it holds up against the premium options.</p>
+        <span class="review-tag">Full Review</span>
+      </div>
+    </a>
+
+    <!-- Appletree Mini -->
+    <a href="reviews/appletree-mini-foil-kiteboard.html" class="review-card">
+      <div class="review-card-header">
+        <div>
+          <div class="review-brand">Appletree</div>
+          <div class="review-title">Mini Foil Kiteboard</div>
+        </div>
+        <span class="review-arrow">→</span>
+      </div>
+      <div class="review-card-body">
+        <p>Appletree's compact kite foil board reviewed for how it performs across a range of conditions — from light wind foiling to powered-up kite sessions.</p>
+        <span class="review-tag">Full Review</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- INDEPENDENCE STATEMENT -->
+  <div class="independence">
+    <div class="independence-icon">🤙</div>
+    <p><strong>The Foil Garage reviews are independent and entirely our own.</strong> We are not paid to review products and we are not sponsored. We don't accept free gear in exchange for coverage. If we recommend it, it's because we ride it, we sell it, and we genuinely believe in it.</p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <h2>Questions About Any Of This Gear?</h2>
+    <p>We've ridden everything listed here. If you want to talk through a purchase decision or get a straight answer about any of this kit, reach out directly.</p>
+    <div class="cta-actions">
+      <a href="mailto:thefoilgarage@gmail.com" class="btn-primary">Email Us</a>
+      <a href="demo.html" class="btn-ghost">View Demo Gear</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <a href="index.html"><img src="img/logo.jpg" alt="The Foil Garage" width="60" height="40"></a>
+  <div class="footer-links">
+    <a href="tel:5165151217">516-515-1217</a> · <a href="mailto:thefoilgarage@gmail.com">thefoilgarage@gmail.com</a> · Long Beach, NY
+  </div>
+  <div class="footer-copy">Premium Foil Equipment · Authorized FoilDrive Dealer · © 2026</div>
+</footer>
+
+
+</body>
+</html>

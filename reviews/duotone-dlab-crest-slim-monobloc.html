@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Foil Garage — Duotone D/LAB Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --orange: #F5820A;
+    --orange-light: #FF9D2E;
+    --orange-dim: rgba(245,130,10,0.12);
+    --blue-deep: #1A3A6B;
+    --blue-bright: #3A8BC8;
+    --ink: #0D1B2A;
+    --ink-mid: #152235;
+    --ink-soft: #1E3048;
+    --salt: #F2EEE6;
+    --salt-mid: #D8D0C2;
+    --muted: #7A8EA8;
+    --white: #FFFFFF;
+    --gutter: clamp(0.75rem, 2.5vw, 2rem);
+  }
+  html, body { width: 100%; margin: 0; padding: 0; overflow-x: hidden; scroll-behavior: smooth; }
+  body { font-family: 'Nunito', sans-serif; background: var(--ink); color: var(--salt); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    padding: 0.75rem var(--gutter); background: rgba(13,27,42,0.97);
+    border-bottom: 1px solid rgba(245,130,10,0.2); box-sizing: border-box;
+  }
+  .nav-logo img { height: 52px; width: auto; display: block; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.12em;
+    color: var(--muted); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+  .nav-cta {
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.95rem; letter-spacing: 0.12em;
+    color: var(--ink); background: var(--orange); padding: 0.6rem 1.4rem;
+    text-decoration: none; border-radius: 2px; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--orange-light); }
+
+  /* HERO */
+  .page-hero {
+    background: var(--ink-mid); border-bottom: 1px solid rgba(245,130,10,0.1);
+    padding: 4rem var(--gutter) 3rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(58,139,200,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(58,139,200,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .page-hero::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+  }
+  .breadcrumb {
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.75rem; letter-spacing: 0.2em;
+    color: var(--muted); margin-bottom: 1rem; position: relative; z-index: 1;
+  }
+  .breadcrumb a { color: var(--orange); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .page-hero h1 {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.2rem, 5vw, 4.5rem);
+    line-height: 1.05; letter-spacing: 0.04em; color: var(--white);
+    position: relative; z-index: 1; margin-bottom: 0.75rem; max-width: 860px; margin-left: auto; margin-right: auto;
+  }
+  .page-hero h1 span { color: var(--orange); }
+  .hero-meta {
+    display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+    flex-wrap: wrap; position: relative; z-index: 1; margin-top: 1.25rem;
+  }
+  .hero-meta-item {
+    font-size: 0.78rem; color: var(--muted); font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .hero-meta-item::before { content: '·'; color: var(--orange); font-size: 1rem; }
+  .hero-meta-item:first-child::before { display: none; }
+  .rating-stars {
+    color: var(--orange); font-size: 1.1rem; letter-spacing: 0.1em;
+    position: relative; z-index: 1; margin-top: 1rem;
+  }
+  .rating-label {
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem; letter-spacing: 0.15em;
+    color: var(--orange); margin-left: 0.5rem;
+  }
+
+  /* VERDICT BAND */
+  .verdict-band {
+    background: var(--orange); padding: 1rem var(--gutter);
+    text-align: center;
+  }
+  .verdict-band p {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.15em;
+    color: var(--ink);
+  }
+
+  /* LAYOUT */
+  .review-layout {
+    max-width: 1400px; margin: 0 auto; padding: 4rem var(--gutter);
+    display: grid; grid-template-columns: 1fr 300px; gap: 3rem; align-items: start;
+  }
+
+  /* MAIN CONTENT */
+  .review-content {}
+
+  .review-section {
+    margin-bottom: 3rem;
+  }
+
+  .section-label {
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.8rem; letter-spacing: 0.25em;
+    color: var(--orange); display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .section-label::before { content: ''; display: block; width: 1.5rem; height: 2px; background: var(--orange); }
+
+  .review-section h2 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.04em;
+    color: var(--white); margin-bottom: 1rem; line-height: 1;
+  }
+
+  .review-section p {
+    font-size: 0.97rem; color: var(--muted); line-height: 1.85;
+    margin-bottom: 1rem;
+  }
+  .review-section p:last-child { margin-bottom: 0; }
+  .review-section p strong { color: var(--salt); font-weight: 700; }
+  .review-section p em { color: var(--salt-mid); font-style: italic; }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    border-left: 3px solid var(--orange);
+    padding: 1rem 1.5rem; margin: 2rem 0;
+    background: var(--ink-mid);
+    border-radius: 0 4px 4px 0;
+  }
+  .pull-quote p {
+    font-size: 1.05rem !important; color: var(--salt) !important;
+    font-style: italic; line-height: 1.7 !important; margin: 0 !important;
+  }
+
+  /* SPEC TABLE */
+  .spec-table {
+    width: 100%; border-collapse: collapse; margin-top: 1rem;
+  }
+  .spec-table tr { border-bottom: 1px solid rgba(242,238,230,0.06); }
+  .spec-table tr:last-child { border-bottom: none; }
+  .spec-table td {
+    padding: 0.75rem 0.5rem; font-size: 0.85rem;
+  }
+  .spec-table td:first-child { color: var(--muted); width: 45%; }
+  .spec-table td:last-child { color: var(--salt); font-weight: 600; }
+
+  /* SIDEBAR */
+  .review-sidebar { position: sticky; top: 1rem; }
+
+  .sidebar-card {
+    background: var(--ink-mid); border: 1px solid rgba(245,130,10,0.15);
+    border-radius: 4px; overflow: hidden; margin-bottom: 1.5rem;
+  }
+  .sidebar-card-header {
+    background: var(--ink-soft); padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(245,130,10,0.1);
+    position: relative;
+  }
+  .sidebar-card-header::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--orange);
+  }
+  .sidebar-card-header h3 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.1em;
+    color: var(--white);
+  }
+  .sidebar-card-body { padding: 1.25rem; }
+
+  .verdict-score {
+    text-align: center; padding: 1.5rem 1rem;
+  }
+  .score-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 4rem; line-height: 1;
+    color: var(--orange); letter-spacing: 0.04em; display: block;
+  }
+  .score-stars { font-size: 1.3rem; color: var(--orange); display: block; margin: 0.25rem 0; }
+  .score-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+
+  .pro-con-list { display: flex; flex-direction: column; gap: 0.6rem; }
+  .pro-item, .con-item {
+    display: flex; gap: 0.6rem; align-items: flex-start;
+    font-size: 0.82rem; line-height: 1.5;
+  }
+  .pro-item { color: var(--salt-mid); }
+  .con-item { color: var(--muted); }
+  .pro-dot { color: #4CAF50; font-weight: 700; flex-shrink: 0; margin-top: 0.1rem; }
+  .con-dot { color: var(--orange); font-weight: 700; flex-shrink: 0; margin-top: 0.1rem; }
+
+  .spec-list { display: flex; flex-direction: column; }
+  .spec-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.6rem 0; border-bottom: 1px solid rgba(242,238,230,0.06);
+    font-size: 0.8rem;
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-row span:first-child { color: var(--muted); }
+  .spec-row span:last-child { color: var(--salt); font-weight: 600; text-align: right; max-width: 55%; }
+
+  .sidebar-cta {
+    background: var(--orange); border-radius: 4px; padding: 1.25rem;
+    text-align: center; text-decoration: none; display: block;
+    transition: background 0.2s;
+  }
+  .sidebar-cta:hover { background: var(--orange-light); }
+  .sidebar-cta p {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.1em;
+    color: var(--ink); margin: 0;
+  }
+  .sidebar-cta span { font-size: 0.72rem; color: rgba(13,27,42,0.7); font-family: 'Nunito', sans-serif; display: block; margin-top: 0.2rem; }
+
+  .who-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  .who-item {
+    display: flex; gap: 0.6rem; align-items: flex-start;
+    font-size: 0.82rem; color: var(--salt-mid); line-height: 1.5;
+  }
+  .who-item::before { content: '→'; color: var(--orange); flex-shrink: 0; font-weight: 700; }
+
+  /* BOTTOM LINE */
+  .bottom-line {
+    background: var(--ink-mid); border: 1px solid rgba(245,130,10,0.2);
+    border-radius: 4px; padding: 2.5rem; margin-top: 3rem;
+    position: relative; overflow: hidden;
+  }
+  .bottom-line::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--blue-bright));
+  }
+  .bottom-line h2 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.04em;
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .bottom-line p { font-size: 0.97rem; color: var(--muted); line-height: 1.85; margin-bottom: 1rem; }
+  .bottom-line p:last-child { margin-bottom: 0; }
+  .bottom-line p strong { color: var(--salt); font-weight: 700; }
+
+  .disclaimer {
+    margin-top: 1.5rem; padding-top: 1.5rem;
+    border-top: 1px solid rgba(242,238,230,0.06);
+    font-size: 0.78rem; color: var(--muted); font-style: italic;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); border-top: 1px solid rgba(245,130,10,0.1);
+    padding: 2rem var(--gutter); display: flex; align-items: center; justify-content: space-between;
+  }
+  footer img { height: 40px; width: auto; }
+  .footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+  @media (max-width: 960px) {
+    .review-layout { grid-template-columns: 1fr; }
+    .review-sidebar { position: static; }
+    .nav-links { display: none; }
+  }
+</style>
+<meta name="description" content="Duotone D/LAB review: Crest front wings, Slim 2.0 mast and Monobloc Tail S. Seven sessions — the best foil setup we have ridden.">
+<link rel="icon" href="../img/icon.png">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../index.html" class="nav-logo"><img src="../img/logo.jpg" alt="The Foil Garage" width="78" height="52"></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../reviews.html" class="active" aria-current="page">Reviews</a></li>
+    <li><a href="../reviews/foildrive-assist-max.html">FoilDrive</a></li>
+    <li><a href="../demo.html">Demo</a></li>
+    <li><a href="../barg.html">BARG Calc</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+  <a href="tel:5165151217" class="nav-cta">516-515-1217</a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="breadcrumb">
+    <a href="../reviews.html">Reviews</a>
+    &nbsp;/&nbsp; Duotone &nbsp;/&nbsp; D/LAB Foil Setup
+  </div>
+  <h1>Duotone <span>D/LAB</span>Review</h1>
+  <h1 style="font-size: clamp(1.2rem, 2.5vw, 2rem); color: var(--muted); font-family: 'Nunito', sans-serif; font-weight: 300; letter-spacing: 0; margin-top: 0.5rem;">Crest Front Wings · Slim 2.0 Mast · Monobloc Tail S</h1>
+  <div class="hero-meta">
+    <span class="hero-meta-item">Duotone</span>
+    <span class="hero-meta-item">Foil System</span>
+    <span class="hero-meta-item">7 Sessions</span>
+    <span class="hero-meta-item">Purchased by The Foil Garage</span>
+    <span class="hero-meta-item">2026</span>
+  </div>
+  <div class="rating-stars">★★★★★ <span class="rating-label">5 / 5</span></div>
+</div>
+
+<!-- VERDICT BAND -->
+<div class="verdict-band">
+  <p>"The best foil setup we've ridden to date — full stop."</p>
+</div>
+
+<!-- REVIEW LAYOUT -->
+<div class="review-layout">
+
+  <!-- MAIN CONTENT -->
+  <div class="review-content">
+
+    <!-- FIRST IMPRESSIONS -->
+    <div class="review-section">
+      <div class="section-label">First Impressions</div>
+      <h2>Unboxing Sets The Tone</h2>
+      <p>The unboxing alone signals that Duotone takes delivery seriously. Every component arrived in its own individual cardboard box, nested inside the main shipment. The velcro bags included for each part are a small but meaningful detail — no rattling hardware, no scratched surfaces, no hunting around for where you left the stab.</p>
+      <p>Out of the box, <strong>the finish on the carbon is immaculate.</strong> The D/LAB construction uses minimal visible hardware by design, and the result is a setup that looks as engineered as it performs. Assembly is straightforward, connections are tight and confidence-inspiring, and the whole package goes together without fuss.</p>
+      <div class="pull-quote">
+        <p>One note: the stainless steel hardware is good quality, but titanium bolts would be a worthy upgrade at this price point — something we'd like to see Duotone consider at the flagship tier.</p>
+      </div>
+    </div>
+
+    <!-- CONSTRUCTION -->
+    <div class="review-section">
+      <div class="section-label">Construction & Design</div>
+      <h2>Built Like It Costs What It Costs</h2>
+      <p>The 2026 Crest D/LAB front wings — we tested the <strong>800 and 925 cm²</strong> sizes — are built around a moustache-style outline with upturned wingtips and a high aspect ratio sitting between 9.0 and 9.3 depending on size. The D/LAB layup means no protruding screw heads along the leading or trailing edges, reducing drag and keeping the surface aerodynamically clean. At 0.81 kg for the 800 and 0.94 kg for the 925, both are genuinely light in hand.</p>
+      <p>The <strong>Slim 2.0 D/LAB mast</strong> is a one-piece monobloc design in the 84 cm length, built with High Modulus Carbon fiber and individually optimized fiber orientation for each size. The chord is 110 mm with a 14.5 mm minimum thickness — slim enough to feel the difference in the water immediately. The drag-optimized base plate is noticeably lower profile than conventional designs, and the 3BS connection system locks into the fuselage with zero play.</p>
+      <p>The <strong>Monobloc Tail S D/LAB</strong> is the piece of the puzzle that completes the picture. At 37 or 43 cm tail length — resulting in a 60 or 66 cm total fuselage respectively — the stabilizer and tail are a single integrated carbon unit. The connection to the front wing is direct, with a single M6x25 screw and no shim adjustment required. That's not a minor convenience — <strong>it means the geometry is dialed at the factory and stays that way every single session.</strong></p>
+    </div>
+
+    <!-- ON THE WATER -->
+    <div class="review-section">
+      <div class="section-label">On The Water</div>
+      <h2>Five Sessions, One Verdict</h2>
+      <p>The <strong>925 has become our primary wing</strong> and it's easy to understand why. The stall speed is impressively low — you can bleed off speed through a turn and not drop out of the sky. Pumping is effortless and the glide slope is long, which pays dividends when you're connecting sections or chasing down a bump.</p>
+      <p>The setup is stable in a way that <strong>actively improves your riding.</strong> Within five sessions, we noticed a measurable jump in confidence: carving harder, holding tighter lines, and recovering from tip breaches that would have ended a ride on other setups.</p>
+      <div class="pull-quote">
+        <p>The Crest's outline and upturned tips allow a fluid re-entry rather than a crash sequence — and it happens naturally enough that you start pushing the wing into situations you'd previously have avoided.</p>
+      </div>
+      <p>The <strong>800 has had just one session</strong> so far, so a fuller assessment is coming, but even that single outing was telling. Running it with a FoilDrive assist, the wing got up and flew with minimal effort despite its smaller surface area. It rides like a race car — fast, direct, and locked in.</p>
+      <p>The <strong>Slim 2.0 mast is the stiffest mast we've ridden.</strong> There is no perceptible flex under load, which translates directly into precision — input goes in, the foil responds, and nothing is lost in translation. The low-drag base plate is genuinely noticeable during takeoff and touchdown: the reduced resistance is something you feel rather than just read about on a spec sheet.</p>
+      <p>The <strong>Monobloc tail changes how you think about setup.</strong> No shims means no second-guessing the geometry between sessions. One connection, correct every time. The fuselage at 63 cm total keeps the ride reactive without being twitchy, and the integrated stabilizer tracks cleanly through turns without the flex you'd expect from a two-piece assembly.</p>
+      <p>Our friend's two independent sessions confirmed what we felt: smooth, predictable, confidence-building across varying surf heights. <strong>Neither of us wanted to go back to anything else.</strong></p>
+    </div>
+
+    <!-- BOTTOM LINE -->
+    <div class="bottom-line">
+      <h2>Bottom Line</h2>
+      <p>Five sessions in and we've already made the call: <strong>this is our go-to setup, and it's going into permanent rotation in the Foil Garage demo fleet.</strong></p>
+      <p>The Duotone 2026 D/LAB package — Crest front wings, Slim 2.0 mast, and Monobloc Tail S — is the most cohesive, best-engineered foil system we've put under our feet. The manufacturing quality is reference-level, the integrated monobloc tail eliminates one of the most persistent frustrations in foil setup, and the on-water performance backs every premium dollar spent.</p>
+      <p><strong>If you're ready to invest in gear that actively makes you a better foiler, this is it. No hesitation.</strong></p>
+      <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--orange); font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.1em;">Pricing: Contact us for current D/LAB pricing.</p>
+      <div class="disclaimer">This setup was purchased by The Foil Garage as part of our testing and demo fleet. All opinions are our own. We are not sponsored by Duotone and received no compensation for this review.</div>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="review-sidebar">
+
+    <!-- VERDICT -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header"><h3>Our Verdict</h3></div>
+      <div class="sidebar-card-body">
+        <div class="verdict-score">
+          <span class="score-num">5/5</span>
+          <span class="score-stars">★★★★★</span>
+          <span class="score-label">Outstanding</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROS & CONS -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header"><h3>Pros & Cons</h3></div>
+      <div class="sidebar-card-body">
+        <div class="pro-con-list">
+          <div class="pro-item"><span class="pro-dot">+</span> Stiffest mast we've ridden — zero flex</div>
+          <div class="pro-item"><span class="pro-dot">+</span> Monobloc tail — perfect geometry every session</div>
+          <div class="pro-item"><span class="pro-dot">+</span> Confidence-building stability at speed</div>
+          <div class="pro-item"><span class="pro-dot">+</span> Tip breach recovery is natural and forgiving</div>
+          <div class="pro-item"><span class="pro-dot">+</span> Immaculate carbon finish, no exposed hardware</div>
+          <div class="pro-item"><span class="pro-dot">+</span> Works with FoilDrive assist</div>
+          <div class="pro-item"><span class="pro-dot">+</span> Premium packaging and presentation</div>
+          <div class="con-item"><span class="con-dot">−</span> Flagship price point — not for budget builds</div>
+          <div class="con-item"><span class="con-dot">−</span> Titanium bolts would suit the tier better</div>
+      </div>
+    </div>
+
+    <!-- SPECS -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header"><h3>Key Specs</h3></div>
+      <div class="sidebar-card-body">
+        <div class="spec-list">
+          <div class="spec-row"><span>Front Wings</span><span>800 & 925 cm²</span></div>
+          <div class="spec-row"><span>Aspect Ratio</span><span>9.0 – 9.3</span></div>
+          <div class="spec-row"><span>800 Weight</span><span>0.81 kg</span></div>
+          <div class="spec-row"><span>925 Weight</span><span>0.94 kg</span></div>
+          <div class="spec-row"><span>Mast</span><span>Slim 2.0, 84cm</span></div>
+          <div class="spec-row"><span>Mast Chord</span><span>110mm</span></div>
+          <div class="spec-row"><span>Mast Thickness</span><span>14.5mm min</span></div>
+          <div class="spec-row"><span>Fuselage</span><span>63cm total</span></div>
+          <div class="spec-row"><span>Tail Length</span><span>40cm</span></div>
+          <div class="spec-row"><span>Construction</span><span>HM Carbon D/LAB</span></div>
+          <div class="spec-row"><span>Sessions Tested</span><span>7 (5 + 2 independent)</span></div>
+          <div class="spec-row"><span>Conditions</span><span>Ankle to shoulder high</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHO IS IT FOR -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header"><h3>Who Is This For?</h3></div>
+      <div class="sidebar-card-body">
+        <div class="who-list">
+          <div class="who-item">Intermediate riders held back by current gear</div>
+          <div class="who-item">Advanced riders wanting a higher performance ceiling</div>
+          <div class="who-item">Prone foilers and downwinders</div>
+          <div class="who-item">Wing foil freefly setups</div>
+          <div class="who-item">FoilDrive assist riders</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <a href="mailto:thefoilgarage@gmail.com" class="sidebar-cta">
+      <p>Interested In This Setup?</p>
+      <span>Email us to ask about availability & demo</span>
+    </a>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <a href="../index.html"><img src="../img/logo.jpg" alt="The Foil Garage" width="60" height="40"></a>
+  <div class="footer-links">
+    <a href="tel:5165151217">516-515-1217</a> · <a href="mailto:thefoilgarage@gmail.com">thefoilgarage@gmail.com</a> · Long Beach, NY
+  </div>
+  <div class="footer-copy">Premium Foil Equipment · Authorized FoilDrive Dealer · © 2026</div>
+</footer>
+
+
+</body>
+</html>

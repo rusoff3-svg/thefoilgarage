@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appletree Zapple-S 29L Trench Review — The Foil Garage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --orange: #F5820A;
+    --orange-light: #FF9D2E;
+    --orange-dim: rgba(245,130,10,0.12);
+    --blue-deep: #1A3A6B;
+    --blue-mid: #2255A4;
+    --blue-bright: #3A8BC8;
+    --blue-dim: rgba(26,58,107,0.5);
+    --ink: #0D1B2A;
+    --ink-mid: #152235;
+    --ink-soft: #1E3048;
+    --salt: #F2EEE6;
+    --salt-mid: #D8D0C2;
+    --muted: #7A8EA8;
+    --white: #FFFFFF;
+    --gutter: clamp(0.75rem, 2.5vw, 2rem);
+    --max: 1400px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 400;
+    background: var(--ink);
+    color: var(--salt);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+/* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem var(--gutter);
+    background: rgba(13,27,42,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(245,130,10,0.2);
+    box-sizing: border-box;
+  }
+  .nav-logo img {
+    height: 52px;
+    width: auto;
+    display: block;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    background: var(--orange);
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    transition: background 0.2s;
+    border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--orange-light); }
+
+  
+.btn-primary {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    background: var(--orange);
+    padding: 0.85rem 2.2rem;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); }
+  .btn-ghost {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--salt);
+    border: 1px solid rgba(242,238,230,0.2);
+    padding: 0.85rem 2.2rem;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+/* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(245,130,10,0.1);
+    padding: 2rem var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  footer img { height: 40px; width: auto; }
+  .footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+  
+
+  .article-hero { padding: 8rem var(--gutter) 3rem; background: var(--ink-mid); border-bottom: 1px solid rgba(245,130,10,0.15); }
+  .crumbs { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.25rem; }
+  .crumbs a { color: var(--orange); text-decoration: none; }
+  .article-brand { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.25em; color: var(--orange); font-size: 0.95rem; }
+  .article-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1; letter-spacing: 0.03em; color: var(--white); margin: 0.4rem 0 1rem; }
+  .article-sub { color: var(--muted); max-width: 720px; font-size: 1.02rem; }
+  .article { padding: 3rem var(--gutter) 4rem; }
+  .article .wrap { max-width: 760px; margin: 0 auto; }
+  .article h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.8rem, 5vw, 2.4rem); letter-spacing: 0.04em; color: var(--white); margin: 3rem 0 1rem; padding-top: 2rem; border-top: 1px solid rgba(245,130,10,0.2); line-height: 1.05; }
+  .article h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.45rem; letter-spacing: 0.06em; color: var(--orange); margin: 2.2rem 0 0.6rem; }
+  .article p { font-size: 1.04rem; line-height: 1.8; color: var(--salt-mid); margin-bottom: 1.1rem; }
+  .article .takeaways { list-style: none; background: var(--ink-mid); border: 1px solid rgba(245,130,10,0.2); border-radius: 4px; padding: 1.1rem 1.4rem; margin: 0.5rem 0 1.5rem; }
+  .article .takeaways li { position: relative; padding: 0.35rem 0 0.35rem 1.4rem; color: var(--salt); line-height: 1.55; }
+  .article .takeaways li::before { content: ''; position: absolute; left: 0; top: 0.85rem; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+  .article-cta { margin-top: 3rem; padding: 2rem; background: var(--ink-mid); border: 1px solid rgba(245,130,10,0.2); border-radius: 4px; }
+  .article-cta h3 { margin-top: 0; }
+  .article-cta .btns { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+
+</style>
+<meta name="description" content="Here at The Foil Garage, we take our time before putting out a full review. With the Appletree Zapple-S 29L Trench, we have been riding and testing this…">
+<link rel="icon" href="../img/icon.png">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<nav class="site-nav">
+  <a href="../index.html" class="nav-logo"><img src="../img/logo.jpg" alt="The Foil Garage" width="78" height="52"></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../reviews.html" class="active" aria-current="page">Reviews</a></li>
+    <li><a href="../reviews/foildrive-assist-max.html">FoilDrive</a></li>
+    <li><a href="../demo.html">Demo</a></li>
+    <li><a href="../barg.html">BARG Calc</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+  <a href="tel:5165151217" class="nav-cta">516-515-1217</a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+</nav>
+<header class="article-hero">
+  <div class="wrap" style="max-width:760px;margin:0 auto;">
+    <div class="crumbs"><a href="../reviews.html">Reviews</a> / Appletree</div>
+    <div class="article-brand">Appletree</div>
+    <h1 class="article-title">Zapple-S 29L Trench</h1>
+    <p class="article-sub">Independent review by The Foil Garage — gear we ride and sell.</p>
+  </div>
+</header>
+<main class="article">
+  <div class="wrap">
+      <p>Here at The Foil Garage, we take our time before putting out a full review. With the Appletree Zapple-S 29L Trench, we have been riding and testing this board for several months across a wide range of conditions, and we are confident saying this is one of the most impressive boards we have had under our feet in recent years. From the moment it arrived through every session since, it has consistently delivered. Here is what actually matters.</p>
+      <h3>Quick Takeaways</h3>
+      <ul class="takeaways">
+      <li>Extremely fast planning and efficient takeoff</li>
+      <li>Ultra-light (~7 lbs) with perfectly balanced feel</li>
+      <li>Trench design delivers direct, precise connection to the foil</li>
+      <li>Exceptionally clean release on touchdowns</li>
+      <li>Battery swap system is one of the best in the category</li>
+      <li>Best suited for advanced riders</li>
+      </ul>
+      <h3>Packaging &amp; Presentation</h3>
+      <p>Let’s start where it begins — the packaging — because Appletree did something here worth calling out. The Zapple-S arrives packed inside the exact 50K foam block it was cut from during shaping. That foam is extremely dense and serves two purposes: it protects the board during shipping better than almost anything we have seen, and that same closed-cell density helps reduce water absorption in the event of damage compared to traditional constructions.</p>
+      <p>It is not just packaging — it reflects how the board is built. First impressions are excellent.</p>
+      <h3>Construction &amp; Build Quality</h3>
+      <p>The carbon layup on the Zapple-S is clean, tight, and finished to a level that matches its premium positioning. We requested a custom color and it was delivered exactly as specified.</p>
+      <p>At approximately 7 pounds, the board is very light for its class. More importantly, the balance is spot on. It does not feel nose or tail heavy — it carries neutral, which translates directly into better handling on land and more control during setup and battery changes.</p>
+      <h3>Battery System &amp; Hardware</h3>
+      <p>This is one of the most underrated strengths of the Zapple-S. The battery system is designed for speed and repeatability. Using a simple Ryobi battery tool, a full swap takes under a minute — even with gloves on.</p>
+      <p>One important note: keeping the mast attached to the battery box makes the entire process smoother and reduces stress on the motor cable. It also helps prevent hardware from seizing over time. Once you have done a few swaps, the system becomes second nature.</p>
+      <p>For riders doing multiple sessions or quick turnarounds, this is a meaningful advantage.</p>
+      <h3>On the Water Performance</h3>
+      <p>This is where the Zapple-S 29L Trench separates itself.</p>
+      <p>Planning speed is fast and efficient. At 175 lbs in a full winter wetsuit, we are consistently getting up without assist on a 1350 cm² front wing — a strong indicator of how effectively the board transfers energy into lift. There is no hesitation in takeoff — it engages and goes.</p>
+      <p>Once on foil, the trench design defines the experience. The connection to the foil is immediate and precise. There is very little delay between input and response, which creates a highly direct, performance-oriented feel.</p>
+      <p>Surfing is where the board really stands out. The responsiveness allows for tighter control and quicker adjustments, and over time it actively improves your riding by giving clear feedback.</p>
+      <p>Touchdowns are equally impressive. The board releases cleanly and does not “stick” to the water, which reduces the chance of hard stalls and keeps the ride fluid and controlled.</p>
+      <h3>A Note on Fusion Compatibility</h3>
+      <p>One thing to be aware of: the standard trench configuration does not accommodate the newer Foildrive Fusion system. Appletree does offer a longer trench option specifically for Fusion compatibility. If that matters for your setup, it needs to be specified at the time of order.</p>
+      <h3>Who Is This Board For?</h3>
+      <p>The Zapple-S 29L Trench is built for experienced Foildrive riders who prioritize performance and connection. The same responsiveness that makes it exceptional also makes it less forgiving.</p>
+      <p>This is not a beginner platform. It rewards active, confident riding.</p>
+      <p>If you are looking for a board that improves your riding — not just gets you up — this is where it fits.</p>
+      <h3>What To Be Aware Of</h3>
+      <ul class="takeaways">
+      <li>The high responsiveness makes it less forgiving for less experienced riders</li>
+      <li>Lower volume (29L) requires proper technique and balance, especially in rough conditions</li>
+      <li>Fusion compatibility must be specified — it is not standard</li>
+      </ul>
+      <p>These are not drawbacks, but they define who the board is best suited for.</p>
+      <h3>Bottom Line</h3>
+      <p>After several months of real-world use, the Appletree Zapple-S 29L Trench has earned a top recommendation from The Foil Garage.</p>
+      <p>The construction is premium, the design is intentional, and the on-water performance is at a very high level. It is a board that not only performs — it sharpens your riding over time.</p>
+      <p>If you are an advanced rider looking for a highly connected, performance-driven setup, this is one of the best options currently available.</p>
+      <p>The Foil Garage has been riding the Appletree Zapple-S 29L Trench as part of our ongoing product evaluation program. As always, our impressions are entirely our own.</p>
+    <div class="article-cta">
+      <h3>Questions about this gear?</h3>
+      <p>We've ridden it. Call or email for a straight answer before you buy.</p>
+      <div class="btns">
+        <a class="btn-primary" href="tel:5165151217">Call 516-515-1217</a>
+        <a class="btn-ghost" href="mailto:thefoilgarage@gmail.com">Email Us</a>
+        <a class="btn-ghost" href="../reviews.html">All Reviews</a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <a href="../index.html"><img src="../img/logo.jpg" alt="The Foil Garage" width="60" height="40"></a>
+  <div class="footer-links">
+    <a href="tel:5165151217">516-515-1217</a> · <a href="mailto:thefoilgarage@gmail.com">thefoilgarage@gmail.com</a> · Long Beach, NY
+  </div>
+  <div class="footer-copy">Premium Foil Equipment · Authorized FoilDrive Dealer · © 2026</div>
+</footer>
+</body>
+</html>

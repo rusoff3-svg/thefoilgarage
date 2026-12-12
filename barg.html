@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BARG Calculator — Foil Board Efficiency — The Foil Garage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --orange: #F5820A;
+    --orange-light: #FF9D2E;
+    --orange-dim: rgba(245,130,10,0.12);
+    --blue-deep: #1A3A6B;
+    --blue-mid: #2255A4;
+    --blue-bright: #3A8BC8;
+    --blue-dim: rgba(26,58,107,0.5);
+    --ink: #0D1B2A;
+    --ink-mid: #152235;
+    --ink-soft: #1E3048;
+    --salt: #F2EEE6;
+    --salt-mid: #D8D0C2;
+    --muted: #7A8EA8;
+    --white: #FFFFFF;
+    --gutter: clamp(0.75rem, 2.5vw, 2rem);
+    --max: 1400px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 400;
+    background: var(--ink);
+    color: var(--salt);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+/* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem var(--gutter);
+    background: rgba(13,27,42,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(245,130,10,0.2);
+    box-sizing: border-box;
+  }
+  .nav-logo img {
+    height: 52px;
+    width: auto;
+    display: block;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    background: var(--orange);
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    transition: background 0.2s;
+    border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--orange-light); }
+
+  
+.btn-primary {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    background: var(--orange);
+    padding: 0.85rem 2.2rem;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); }
+  .btn-ghost {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--salt);
+    border: 1px solid rgba(242,238,230,0.2);
+    padding: 0.85rem 2.2rem;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+/* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(245,130,10,0.1);
+    padding: 2rem var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  footer img { height: 40px; width: auto; }
+  .footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+  
+
+.barg-wrap { padding: 7rem var(--gutter) 4rem; display: flex; justify-content: center; }
+.barg-inner { width: 100%; max-width: 640px; }
+.barg-intro h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.4rem, 7vw, 3.6rem); color: var(--white); letter-spacing: 0.04em; line-height: 1; margin-bottom: 0.5rem; }
+.barg-intro h1 span { color: var(--orange); }
+.barg-intro p { color: var(--muted); margin-bottom: 1.75rem; }
+.barg .field { margin-bottom: 1rem; }
+.barg label { display: block; color: var(--salt-mid); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; }
+.barg input { width: 100%; background: var(--ink-mid); color: var(--white); border: 1px solid rgba(245,130,10,0.25); border-radius: 6px; padding: 0.85rem 1rem; font-size: 1.05rem; font-family: inherit; outline: none; }
+.barg input:focus { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(245,130,10,0.25); }
+.barg .hint { color: var(--muted); font-size: 0.8rem; margin-top: 0.3rem; }
+.barg .results, .barg .ratings { background: var(--ink-mid); border: 1px solid rgba(245,130,10,0.2); border-radius: 6px; padding: 1.25rem; margin-top: 1.5rem; }
+.barg .result-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 1rem; }
+.barg .result-row.highlight { border-top: 1px solid rgba(245,130,10,0.2); padding-top: 1rem; margin-bottom: 0; }
+.barg .result-label { font-weight: 700; color: var(--white); }
+.barg .result-formula { color: var(--muted); font-size: 0.8rem; }
+.barg .result-value { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.04em; color: var(--salt); }
+.barg .highlight .result-label, .barg .highlight .result-value { color: var(--orange); }
+.barg .highlight .result-value { font-size: 2.4rem; }
+.barg .ratings-title { font-family: 'Bebas Neue', sans-serif; color: var(--orange); letter-spacing: 0.2em; margin-bottom: 0.75rem; }
+.barg .rating-row { display: flex; gap: 0.9rem; margin-bottom: 0.6rem; }
+.barg .rating-range { font-family: 'Bebas Neue', sans-serif; font-size: 1.15rem; width: 3.2rem; flex-shrink: 0; }
+.barg .rating-desc { color: var(--salt-mid); font-size: 0.92rem; line-height: 1.45; }
+.barg .c1 { color: #34d399; } .barg .c2 { color: #3A8BC8; } .barg .c3 { color: #fbbf24; } .barg .c4 { color: var(--orange); }
+
+</style>
+<meta name="description" content="Free BARG calculator: board aspect ratio x Guild factor. Compare foil board efficiency for parawing, downwind SUP and more.">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<nav class="site-nav">
+  <a href="index.html" class="nav-logo"><img src="img/logo.jpg" alt="The Foil Garage" width="78" height="52"></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="reviews/foildrive-assist-max.html">FoilDrive</a></li>
+    <li><a href="demo.html">Demo</a></li>
+    <li><a href="barg.html" class="active" aria-current="page">BARG Calc</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <a href="tel:5165151217" class="nav-cta">516-515-1217</a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+</nav>
+<main class="barg-wrap"><div class="barg-inner barg">
+  <div class="barg-intro"><h1>BARG <span>Calculator</span></h1><p>Board aspect ratio × Guild factor — a quick way to compare how efficient a foil board will be for you.</p></div>
+  
+
+  <div class="field">
+    <label>Board Volume (liters)</label>
+    <input type="number" inputmode="decimal" id="liters" placeholder="e.g. 85" oninput="calc()" />
+  </div>
+  <div class="field">
+    <label>Your Weight (lbs)</label>
+    <input type="number" inputmode="decimal" id="weight" placeholder="e.g. 165" oninput="calc()" />
+    <div class="hint" id="kg-hint"></div>
+  </div>
+  <div class="field">
+    <label>Board Length (any unit — be consistent)</label>
+    <input type="number" inputmode="decimal" id="length" placeholder="e.g. 80 (inches) or 200 (cm)" oninput="calc()" />
+  </div>
+  <div class="field">
+    <label>Board Width (same unit as length)</label>
+    <input type="number" inputmode="decimal" id="width" placeholder="e.g. 22" oninput="calc()" />
+  </div>
+
+  <div class="results">
+    <div class="result-row">
+      <div>
+        <div class="result-label">Board Aspect Ratio (BAR)</div>
+        <div class="result-formula">Length ÷ Width</div>
+      </div>
+      <div class="result-value" id="bar">—</div>
+    </div>
+    <div class="result-row">
+      <div>
+        <div class="result-label">Guild Factor (GF)</div>
+        <div class="result-formula">Liters ÷ Weight (kg)</div>
+      </div>
+      <div class="result-value" id="gf">—</div>
+    </div>
+    <div class="result-row highlight">
+      <div>
+        <div class="result-label">BARG Factor</div>
+        <div class="result-formula">BAR × GF</div>
+      </div>
+      <div class="result-value" id="barg">—</div>
+    </div>
+  </div>
+
+  <div class="ratings">
+    <div class="ratings-title">BARG Rating Guide</div>
+    <div class="rating-row"><span class="rating-range c1">6+</span><span class="rating-desc">Ideal for DW SUP</span></div>
+    <div class="rating-row"><span class="rating-range c2">4 – 6</span><span class="rating-desc">Ideal for super efficient parawing</span></div>
+    <div class="rating-row"><span class="rating-range c3">3 – 4</span><span class="rating-desc">Tons of confidence for intermediate riders; lots of sail & foil choices for advanced riders</span></div>
+    <div class="rating-row"><span class="rating-range c4">2 – 3</span><span class="rating-desc">Super fun boards in flight, but takeoff requires more sail or larger foils</span></div>
+  </div>
+
+  <script>
+    function calc() {
+      const liters = parseFloat(document.getElementById('liters').value);
+      const lbs = parseFloat(document.getElementById('weight').value);
+      const length = parseFloat(document.getElementById('length').value);
+      const width = parseFloat(document.getElementById('width').value);
+
+      const kg = lbs / 2.20462;
+      document.getElementById('kg-hint').textContent = !isNaN(kg) ? kg.toFixed(1) + ' kg' : '';
+
+      const BAR = !isNaN(length) && !isNaN(width) && width > 0 ? length / width : null;
+      const GF = !isNaN(liters) && !isNaN(kg) && kg > 0 ? liters / kg : null;
+      const BARG = BAR && GF ? BAR * GF : null;
+
+      document.getElementById('bar').textContent = BAR ? BAR.toFixed(3) : '—';
+      document.getElementById('gf').textContent = GF ? GF.toFixed(3) : '—';
+      document.getElementById('barg').textContent = BARG ? BARG.toFixed(3) : '—';
+    }
+  </script>
+
+</div></main>
+<footer class="site-footer">
+  <a href="index.html"><img src="img/logo.jpg" alt="The Foil Garage" width="60" height="40"></a>
+  <div class="footer-links">
+    <a href="tel:5165151217">516-515-1217</a> · <a href="mailto:thefoilgarage@gmail.com">thefoilgarage@gmail.com</a> · Long Beach, NY
+  </div>
+  <div class="footer-copy">Premium Foil Equipment · Authorized FoilDrive Dealer · © 2026</div>
+</footer>
+</body>
+</html>

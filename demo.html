@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Gear — The Foil Garage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --orange: #F5820A;
+    --orange-light: #FF9D2E;
+    --orange-dim: rgba(245,130,10,0.12);
+    --blue-deep: #1A3A6B;
+    --blue-mid: #2255A4;
+    --blue-bright: #3A8BC8;
+    --ink: #0D1B2A;
+    --ink-mid: #152235;
+    --ink-soft: #1E3048;
+    --salt: #F2EEE6;
+    --salt-mid: #D8D0C2;
+    --muted: #7A8EA8;
+    --white: #FFFFFF;
+    --gutter: clamp(0.75rem, 2.5vw, 2rem);
+  }
+  html, body {
+    width: 100%; margin: 0; padding: 0; overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--ink);
+    color: var(--salt);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem var(--gutter);
+    background: rgba(13,27,42,0.97);
+    border-bottom: 1px solid rgba(245,130,10,0.2);
+    box-sizing: border-box;
+  }
+  .nav-logo img { height: 52px; width: auto; display: block; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem; letter-spacing: 0.12em;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.95rem; letter-spacing: 0.12em;
+    color: var(--ink); background: var(--orange);
+    padding: 0.6rem 1.4rem; text-decoration: none;
+    border-radius: 2px; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--orange-light); }
+
+  /* HERO BAND */
+  .page-hero {
+    background: var(--ink-mid);
+    border-bottom: 1px solid rgba(245,130,10,0.1);
+    padding: 4rem var(--gutter) 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(58,139,200,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(58,139,200,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .page-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+  }
+  .page-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.25em;
+    color: var(--orange);
+    display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    position: relative; z-index: 1;
+  }
+  .page-label::before, .page-label::after {
+    content: ''; display: block;
+    width: 2rem; height: 2px; background: var(--orange);
+  }
+  .page-hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1; letter-spacing: 0.04em;
+    color: var(--white);
+    position: relative; z-index: 1;
+    margin-bottom: 1rem;
+  }
+  .page-hero h1 span { color: var(--orange); }
+  .page-hero p {
+    font-size: 1.05rem; font-weight: 300;
+    color: var(--muted); max-width: 580px;
+    margin: 0 auto; line-height: 1.75;
+    position: relative; z-index: 1;
+  }
+
+  /* AVAILABILITY BANNER */
+  .avail-banner {
+    background: var(--blue-deep);
+    border-top: 2px solid var(--orange);
+    border-bottom: 2px solid var(--orange);
+    padding: 0.9rem var(--gutter);
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem; letter-spacing: 0.18em;
+    color: var(--salt-mid);
+  }
+  .avail-banner span { color: var(--orange); }
+
+  /* MAIN */
+  .main { padding: 4rem var(--gutter); max-width: 1400px; margin: 0 auto; }
+
+  /* GEAR CARDS */
+  .gear-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .gear-card {
+    background: var(--ink-mid);
+    border: 1px solid rgba(245,130,10,0.12);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .gear-card:hover {
+    border-color: rgba(245,130,10,0.4);
+    transform: translateY(-2px);
+  }
+  .gear-card-top {
+    background: var(--ink-soft);
+    padding: 2.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 160px;
+    border-bottom: 1px solid rgba(245,130,10,0.1);
+  }
+  .gear-card-top::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--orange);
+  }
+  .gear-brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem; letter-spacing: 0.06em;
+    color: var(--white);
+    text-shadow: 0 2px 20px rgba(245,130,10,0.3);
+  }
+  .gear-card-body { padding: 1.75rem; flex: 1; }
+  .gear-card-body h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem; letter-spacing: 0.06em;
+    color: var(--white); margin-bottom: 0.75rem;
+  }
+  .gear-card-body p {
+    font-size: 0.88rem; color: var(--muted);
+    line-height: 1.65; margin-bottom: 1.25rem;
+  }
+  .gear-items {
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .gear-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.85rem; color: var(--salt-mid);
+  }
+  .gear-item::before {
+    content: '';
+    width: 6px; height: 6px; min-width: 6px;
+    background: var(--orange);
+    border-radius: 50%;
+  }
+
+  /* HOW IT WORKS */
+  .how-section {
+    background: var(--ink-mid);
+    border: 1px solid rgba(245,130,10,0.1);
+    border-radius: 4px;
+    padding: 3rem;
+    margin-bottom: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .how-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--blue-bright));
+  }
+  .how-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 0.06em;
+    color: var(--white); margin-bottom: 2rem;
+  }
+  .how-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .how-step { display: flex; flex-direction: column; gap: 0.75rem; }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem; line-height: 1;
+    color: var(--orange); opacity: 0.4;
+  }
+  .how-step h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem; letter-spacing: 0.08em;
+    color: var(--white);
+  }
+  .how-step p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* CTA */
+  .cta-block {
+    background: var(--ink-mid);
+    border: 1px solid rgba(245,130,10,0.2);
+    border-radius: 4px;
+    padding: 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--orange);
+  }
+  .cta-block h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.04em;
+    color: var(--white); margin-bottom: 0.75rem;
+  }
+  .cta-block p {
+    font-size: 0.95rem; color: var(--muted);
+    max-width: 500px; margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem; letter-spacing: 0.12em;
+    color: var(--ink); background: var(--orange);
+    padding: 0.9rem 2.5rem; text-decoration: none;
+    border-radius: 2px; transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); }
+  .btn-ghost {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem; letter-spacing: 0.12em;
+    color: var(--salt); border: 1px solid rgba(242,238,230,0.2);
+    padding: 0.9rem 2.5rem; text-decoration: none;
+    border-radius: 2px; transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(245,130,10,0.1);
+    padding: 2rem var(--gutter);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  footer img { height: 40px; width: auto; }
+  .footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .gear-grid { grid-template-columns: 1fr; }
+    .how-steps { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .how-steps { grid-template-columns: 1fr; }
+  }
+</style>
+<meta name="description" content="Try before you buy: demo FoilDrive Assist MAX, Appletree boards and Duotone gear in Long Beach, NY.">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="nav-logo"><img src="img/logo.jpg" alt="The Foil Garage" width="78" height="52"></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="reviews/foildrive-assist-max.html">FoilDrive</a></li>
+    <li><a href="demo.html" class="active" aria-current="page">Demo</a></li>
+    <li><a href="barg.html">BARG Calc</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <a href="tel:5165151217" class="nav-cta">516-515-1217</a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="page-label">Try Before You Buy</div>
+  <h1>Demo <span>Gear</span></h1>
+  <p>Experience premium foil equipment before you commit. Limited demo opportunities available for FoilDrive systems and select foil gear — so you can find the right setup with total confidence.</p>
+</div>
+
+<!-- AVAILABILITY BANNER -->
+<div class="avail-banner">
+  Demo availability is limited — <span>contact us to check current inventory and scheduling</span>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- GEAR CARDS -->
+  <div class="gear-grid">
+
+    <!-- FoilDrive -->
+    <div class="gear-card">
+      <div class="gear-card-top">
+        <span class="gear-brand-name">FoilDrive</span>
+      </div>
+      <div class="gear-card-body">
+        <h3>Foil Assist Systems</h3>
+        <p>The best way to understand a FoilDrive is to ride one. Demo our Assist MAX setup on your own foil gear and feel the difference before you buy.</p>
+        <div class="gear-items">
+          <div class="gear-item">Assist MAX system</div>
+          <div class="gear-item">Full setup and controller included</div>
+          <div class="gear-item">Guided first-ride support available</div>
+          <div class="gear-item">Compatible with most foil masts</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appletree -->
+    <div class="gear-card">
+      <div class="gear-card-top">
+        <span class="gear-brand-name">Appletree</span>
+      </div>
+      <div class="gear-card-body">
+        <h3>Premium Foil Boards</h3>
+        <p>Handmade in Portugal, Appletree boards are best understood under your feet. Demo select shapes across wing foil, prone, and FoilDrive disciplines.</p>
+        <div class="gear-items">
+          <div class="gear-item">Select board shapes available</div>
+          <div class="gear-item">Wing foil and prone options</div>
+          <div class="gear-item">FoilDrive compatible models</div>
+          <div class="gear-item">Various volume options</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Duotone -->
+    <div class="gear-card">
+      <div class="gear-card-top">
+        <span class="gear-brand-name">Duotone</span>
+      </div>
+      <div class="gear-card-body">
+        <h3>Kites & Foil Equipment</h3>
+        <p>Duotone's kite and foil range covers everything from light-wind cruising to high-performance foiling. Get a feel for the kit before making a decision.</p>
+        <div class="gear-items">
+          <div class="gear-item">Select kite sizes available</div>
+          <div class="gear-item">Foil packages</div>
+          <div class="gear-item">Subject to conditions and availability</div>
+          <div class="gear-item">Suitable for intermediate+ riders</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-section">
+    <h2>How Demo Gear Works</h2>
+    <div class="how-steps">
+      <div class="how-step">
+        <span class="step-num">01</span>
+        <h4>Get In Touch</h4>
+        <p>Contact us by email or phone to ask about current demo availability for the gear you're interested in.</p>
+      </div>
+      <div class="how-step">
+        <span class="step-num">02</span>
+        <h4>Check Availability</h4>
+        <p>Demo inventory is limited and based on current stock and conditions. We'll confirm what's available and when.</p>
+      </div>
+      <div class="how-step">
+        <span class="step-num">03</span>
+        <h4>Schedule a Session</h4>
+        <p>We'll arrange a time and location that works. Demos take place locally in Long Beach, NY.</p>
+      </div>
+      <div class="how-step">
+        <span class="step-num">04</span>
+        <h4>Ride & Decide</h4>
+        <p>Get on the gear, feel it in the water, and make your purchase decision with total confidence.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <h2>Ready To Demo?</h2>
+    <p>Reach out to check current availability. Demo slots are limited — don't wait if you have something specific in mind.</p>
+    <div class="cta-actions">
+      <a href="mailto:thefoilgarage@gmail.com" class="btn-primary">Email Us To Book</a>
+      <a href="tel:5165151217" class="btn-ghost">Call 516-515-1217</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <a href="index.html"><img src="img/logo.jpg" alt="The Foil Garage" width="60" height="40"></a>
+  <div class="footer-links">
+    <a href="tel:5165151217">516-515-1217</a> · <a href="mailto:thefoilgarage@gmail.com">thefoilgarage@gmail.com</a> · Long Beach, NY
+  </div>
+  <div class="footer-copy">Premium Foil Equipment · Authorized FoilDrive Dealer · © 2026</div>
+</footer>
+
+
+</body>
+</html>

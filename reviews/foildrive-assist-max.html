@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Foil Garage — FoilDrive Assist MAX Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --orange: #F5820A;
+    --orange-light: #FF9D2E;
+    --orange-dim: rgba(245,130,10,0.12);
+    --blue-deep: #1A3A6B;
+    --blue-bright: #3A8BC8;
+    --ink: #0D1B2A;
+    --ink-mid: #152235;
+    --ink-soft: #1E3048;
+    --salt: #F2EEE6;
+    --salt-mid: #D8D0C2;
+    --muted: #7A8EA8;
+    --white: #FFFFFF;
+    --gutter: clamp(0.75rem, 2.5vw, 2rem);
+  }
+  html, body { width: 100%; margin: 0; padding: 0; overflow-x: hidden; scroll-behavior: smooth; }
+  body { font-family: 'Nunito', sans-serif; background: var(--ink); color: var(--salt); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    padding: 0.75rem var(--gutter); background: rgba(13,27,42,0.97);
+    border-bottom: 1px solid rgba(245,130,10,0.2); box-sizing: border-box;
+  }
+  .nav-logo img { height: 52px; width: auto; display: block; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.12em;
+    color: var(--muted); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+  .nav-cta {
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.95rem; letter-spacing: 0.12em;
+    color: var(--ink); background: var(--orange); padding: 0.6rem 1.4rem;
+    text-decoration: none; border-radius: 2px; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--orange-light); }
+
+  /* HERO */
+  .page-hero {
+    background: var(--ink-mid); border-bottom: 1px solid rgba(245,130,10,0.1);
+    padding: 4rem var(--gutter) 3rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(58,139,200,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(58,139,200,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .page-hero::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+  }
+  .breadcrumb {
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.75rem; letter-spacing: 0.2em;
+    color: var(--muted); margin-bottom: 1rem; position: relative; z-index: 1;
+  }
+  .breadcrumb a { color: var(--orange); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .page-hero h1 {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1; letter-spacing: 0.04em; color: var(--white);
+    position: relative; z-index: 1; margin-bottom: 0.5rem;
+  }
+  .page-hero h1 span { color: var(--orange); }
+  .page-hero .subtitle {
+    font-size: 1rem; font-weight: 300; color: var(--muted);
+    position: relative; z-index: 1; margin-bottom: 1.25rem;
+  }
+  .hero-meta {
+    display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+    flex-wrap: wrap; position: relative; z-index: 1;
+  }
+  .hero-meta-item {
+    font-size: 0.78rem; color: var(--muted); font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .hero-meta-item::before { content: '·'; color: var(--orange); font-size: 1rem; }
+  .hero-meta-item:first-child::before { display: none; }
+  .rating-stars { color: var(--orange); font-size: 1.1rem; position: relative; z-index: 1; margin-top: 0.75rem; }
+  .rating-label { font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem; letter-spacing: 0.15em; color: var(--orange); margin-left: 0.5rem; }
+
+  /* VERDICT BAND */
+  .verdict-band { background: var(--orange); padding: 1rem var(--gutter); text-align: center; }
+  .verdict-band p { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.15em; color: var(--ink); }
+
+  /* SUB-REVIEWS BAR */
+  .sub-reviews {
+    background: var(--ink-mid); border-bottom: 1px solid rgba(245,130,10,0.1);
+    padding: 0.75rem var(--gutter); display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+  }
+  .sub-label { font-family: 'Bebas Neue', sans-serif; font-size: 0.72rem; letter-spacing: 0.2em; color: var(--muted); white-space: nowrap; }
+  .sub-link {
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.85rem; letter-spacing: 0.1em;
+    color: var(--salt-mid); text-decoration: none; border: 1px solid rgba(245,130,10,0.2);
+    padding: 0.3rem 0.85rem; border-radius: 2px; transition: all 0.2s; white-space: nowrap;
+  }
+  .sub-link:hover { color: var(--orange); border-color: var(--orange); }
+
+  /* LAYOUT */
+  .review-layout {
+    max-width: 1400px; margin: 0 auto; padding: 4rem var(--gutter);
+    display: grid; grid-template-columns: 1fr 300px; gap: 3rem; align-items: start;
+  }
+
+  /* CONTENT */
+  .review-section { margin-bottom: 3rem; }
+  .section-label {
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.8rem; letter-spacing: 0.25em;
+    color: var(--orange); display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;
+  }
+  .section-label::before { content: ''; display: block; width: 1.5rem; height: 2px; background: var(--orange); }
+  .review-section h2 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.04em;
+    color: var(--white); margin-bottom: 1rem; line-height: 1;
+  }
+  .review-section p {
+    font-size: 0.97rem; color: var(--muted); line-height: 1.85; margin-bottom: 1rem;
+  }
+  .review-section p:last-child { margin-bottom: 0; }
+  .review-section p strong { color: var(--salt); font-weight: 700; }
+
+  /* RANKED LIST */
+  .ranked-list { display: flex; flex-direction: column; gap: 1px; background: rgba(245,130,10,0.1); border: 1px solid rgba(245,130,10,0.1); border-radius: 4px; overflow: hidden; margin-top: 1rem; }
+  .ranked-item {
+    background: var(--ink); padding: 1.25rem 1.5rem;
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    transition: background 0.2s;
+  }
+  .ranked-item:hover { background: var(--ink-soft); }
+  .rank-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--orange);
+    opacity: 0.35; line-height: 1; min-width: 2rem; text-align: center;
+  }
+  .ranked-item h4 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.06em;
+    color: var(--white); margin-bottom: 0.3rem;
+  }
+  .ranked-item p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin: 0; }
+
+  /* QUICK TAKEAWAYS */
+  .takeaway-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+    background: rgba(245,130,10,0.1); border: 1px solid rgba(245,130,10,0.1);
+    border-radius: 4px; overflow: hidden; margin-top: 1rem;
+  }
+  .takeaway-item {
+    background: var(--ink); padding: 1rem 1.25rem;
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    font-size: 0.88rem; color: var(--salt-mid); line-height: 1.5;
+  }
+  .takeaway-item::before { content: '✓'; color: #4CAF50; font-weight: 700; flex-shrink: 0; }
+
+  /* BATTERY TABLE */
+  .battery-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+    background: rgba(245,130,10,0.1); border: 1px solid rgba(245,130,10,0.1);
+    border-radius: 4px; overflow: hidden; margin-top: 1rem;
+  }
+  .battery-card {
+    background: var(--ink); padding: 1.25rem 1.5rem; transition: background 0.2s;
+  }
+  .battery-card:hover { background: var(--ink-soft); }
+  .battery-name {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.06em;
+    color: var(--white); margin-bottom: 0.2rem;
+  }
+  .battery-wh { font-size: 0.72rem; color: var(--orange); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .battery-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.55; margin: 0; }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    border-left: 3px solid var(--orange); padding: 1rem 1.5rem; margin: 1.5rem 0;
+    background: var(--ink-mid); border-radius: 0 4px 4px 0;
+  }
+  .pull-quote p { font-size: 1.02rem !important; color: var(--salt) !important; font-style: italic; line-height: 1.7 !important; margin: 0 !important; }
+
+  /* AWARENESS LIST */
+  .awareness-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.75rem; }
+  .awareness-item {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    font-size: 0.9rem; color: var(--muted); line-height: 1.6;
+    padding: 0.75rem 1rem; background: var(--ink-mid);
+    border-left: 2px solid rgba(245,130,10,0.3); border-radius: 0 4px 4px 0;
+  }
+  .awareness-item::before { content: '—'; color: var(--orange); flex-shrink: 0; font-weight: 700; }
+
+  /* BOTTOM LINE */
+  .bottom-line {
+    background: var(--ink-mid); border: 1px solid rgba(245,130,10,0.2);
+    border-radius: 4px; padding: 2.5rem; margin-top: 3rem; position: relative; overflow: hidden;
+  }
+  .bottom-line::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--blue-bright));
+  }
+  .bottom-line h2 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.04em; color: var(--white); margin-bottom: 1rem; }
+  .bottom-line p { font-size: 0.97rem; color: var(--muted); line-height: 1.85; margin-bottom: 1rem; }
+  .bottom-line p:last-child { margin-bottom: 0; }
+  .bottom-line p strong { color: var(--salt); font-weight: 700; }
+  .disclaimer { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(242,238,230,0.06); font-size: 0.78rem; color: var(--muted); font-style: italic; }
+
+  /* SIDEBAR */
+  .review-sidebar { position: sticky; top: 1rem; }
+  .sidebar-card { background: var(--ink-mid); border: 1px solid rgba(245,130,10,0.15); border-radius: 4px; overflow: hidden; margin-bottom: 1.5rem; }
+  .sidebar-card-header { background: var(--ink-soft); padding: 1rem 1.25rem; border-bottom: 1px solid rgba(245,130,10,0.1); position: relative; }
+  .sidebar-card-header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--orange); }
+  .sidebar-card-header h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.1em; color: var(--white); }
+  .sidebar-card-body { padding: 1.25rem; }
+  .verdict-score { text-align: center; padding: 1.5rem 1rem; }
+  .score-num { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; line-height: 1; color: var(--orange); letter-spacing: 0.04em; display: block; }
+  .score-stars { font-size: 1.3rem; color: var(--orange); display: block; margin: 0.25rem 0; }
+  .score-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+  .pro-con-list { display: flex; flex-direction: column; gap: 0.6rem; }
+  .pro-item, .con-item { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.82rem; line-height: 1.5; }
+  .pro-item { color: var(--salt-mid); }
+  .con-item { color: var(--muted); }
+  .pro-dot { color: #4CAF50; font-weight: 700; flex-shrink: 0; }
+  .con-dot { color: var(--orange); font-weight: 700; flex-shrink: 0; }
+  .spec-list { display: flex; flex-direction: column; }
+  .spec-row { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid rgba(242,238,230,0.06); font-size: 0.8rem; }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-row span:first-child { color: var(--muted); }
+  .spec-row span:last-child { color: var(--salt); font-weight: 600; text-align: right; max-width: 55%; }
+  .sidebar-cta { background: var(--orange); border-radius: 4px; padding: 1.25rem; text-align: center; text-decoration: none; display: block; transition: background 0.2s; margin-bottom: 1.5rem; }
+  .sidebar-cta:hover { background: var(--orange-light); }
+  .sidebar-cta p { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.1em; color: var(--ink); margin: 0; }
+  .sidebar-cta span { font-size: 0.72rem; color: rgba(13,27,42,0.7); font-family: 'Nunito', sans-serif; display: block; margin-top: 0.2rem; }
+  .who-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  .who-item { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.82rem; color: var(--salt-mid); line-height: 1.5; }
+  .who-item::before { content: '→'; color: var(--orange); flex-shrink: 0; font-weight: 700; }
+  .related-link { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid rgba(242,238,230,0.06); text-decoration: none; transition: color 0.2s; }
+  .related-link:last-child { border-bottom: none; }
+  .related-link span:first-child { font-size: 0.85rem; color: var(--salt-mid); }
+  .related-link span:last-child { color: var(--orange); font-size: 0.9rem; }
+  .related-link:hover span:first-child { color: var(--orange); }
+
+  /* FOOTER */
+  footer { background: var(--ink); border-top: 1px solid rgba(245,130,10,0.1); padding: 2rem var(--gutter); display: flex; align-items: center; justify-content: space-between; }
+  footer img { height: 40px; width: auto; }
+  .footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+  @media (max-width: 960px) {
+    .review-layout { grid-template-columns: 1fr; }
+    .review-sidebar { position: static; }
+    .takeaway-grid, .battery-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+<meta name="description" content="Long-term FoilDrive Assist MAX review: three years selling and riding it — motor height, mast setup, batteries and who it suits.">
+<link rel="icon" href="../img/icon.png">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../index.html" class="nav-logo"><img src="../img/logo.jpg" alt="The Foil Garage" width="78" height="52"></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../reviews.html">Reviews</a></li>
+    <li><a href="../reviews/foildrive-assist-max.html" class="active" aria-current="page">FoilDrive</a></li>
+    <li><a href="../demo.html">Demo</a></li>
+    <li><a href="../barg.html">BARG Calc</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+  <a href="tel:5165151217" class="nav-cta">516-515-1217</a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="breadcrumb">
+    <a href="../reviews.html">Reviews</a>
+    &nbsp;/&nbsp; FoilDrive Assist MAX
+  </div>
+  <h1>FoilDrive <span>Assist MAX</span></h1>
+  <p class="subtitle">Long Term Review — 3 Years Selling & Riding</p>
+  <div class="hero-meta">
+    <span class="hero-meta-item">FoilDrive</span>
+    <span class="hero-meta-item">Foil Assist System</span>
+    <span class="hero-meta-item">3 Years In Use</span>
+    <span class="hero-meta-item">Purchased by The Foil Garage</span>
+  </div>
+  <div class="rating-stars">★★★★★ <span class="rating-label">Top Recommendation</span></div>
+</div>
+
+<!-- VERDICT BAND -->
+<div class="verdict-band">
+  <p>"One of the most transformative products in over 24 years in the water sports industry."</p>
+</div>
+
+<!-- SUB-REVIEWS BAR -->
+<div class="sub-reviews">
+  <span class="sub-label">Also In This Series:</span>
+  <a href="../reviews/foildrive-v3-controller.html" class="sub-link" target="_blank">FoilDrive V3 Controller →</a>
+  <a href="../reviews/foildrive-lr6-propeller.html" class="sub-link" target="_blank">LR6 Propellers →</a>
+</div>
+
+<!-- REVIEW LAYOUT -->
+<div class="review-layout">
+  <div class="review-content">
+
+    <!-- INTRO -->
+    <div class="review-section">
+      <div class="section-label">Long Term Review</div>
+      <h2>Three Years Of Real-World Use</h2>
+      <p>Here at The Foil Garage, we take our time before putting out a full review. With the FoilDrive Assist MAX, we have been <strong>selling and riding this system for three years</strong> across every discipline foiling has to offer, and we are confident saying this is one of the most transformative products we have encountered in over 24 years in the water sports industry.</p>
+      <div class="pull-quote">
+        <p>We have had riders step off their first session already linking waves — something that traditionally takes months.</p>
+      </div>
+    </div>
+
+    <!-- QUICK TAKEAWAYS -->
+    <div class="review-section">
+      <div class="section-label">Quick Takeaways</div>
+      <h2>What You Need To Know</h2>
+      <div class="takeaway-grid">
+        <div class="takeaway-item">Best-in-class assist system for learning AND progression</div>
+        <div class="takeaway-item">True "assist" — disappears once on foil, not an eFoil feel</div>
+        <div class="takeaway-item">Adjustable motor height works for beginners through experts</div>
+        <div class="takeaway-item">Extremely reliable — 3 years, zero system failures</div>
+        <div class="takeaway-item">Battery choice meaningfully changes ride feel and session length</div>
+        <div class="takeaway-item">Works across every foiling discipline</div>
+      </div>
+    </div>
+
+    <!-- WHAT IS IT -->
+    <div class="review-section">
+      <div class="section-label">What Is It?</div>
+      <h2>Not An eFoil — An Assist</h2>
+      <p>The FoilDrive Assist MAX is not an eFoil. It is a <strong>lightweight electric motor assist</strong> that mounts directly to your foil mast and delivers precisely the thrust you need to get foiling — and then disappears out of the water so you can simply foil. The whole system weighs as little as 3.75 kg. It fits any board with a standard foil track. It works across essentially every foiling discipline.</p>
+    </div>
+
+    <!-- SETUP ADVANTAGE -->
+    <div class="review-section">
+      <div class="section-label">The Setup Advantage</div>
+      <h2>One System, Every Skill Level</h2>
+      <p>One of the most underrated features of the FoilDrive is <strong>how easily the motor position can be adjusted on the mast.</strong> Three screws, swap the cable, done. Different cable lengths place the motor at different heights — and the right height for a beginner learning flat-water takeoffs is very different from what an experienced surfer needs when foiling a wave.</p>
+      <p>This single design choice is what makes the FoilDrive genuinely useful at every skill level — not just a beginner tool you eventually outgrow.</p>
+      <p>Beginners start with the longer cable, keeping the motor fully submerged for maximum assistance. As confidence builds, riders move to shorter cables. <strong>At the expert level, the motor sits at 12cm, barely in the water.</strong> Advanced riders use a small burst of assist to get into a wave — and then it is gone. What remains is pure wave riding on foil.</p>
+    </div>
+
+    <!-- ON THE WATER -->
+    <div class="review-section">
+      <div class="section-label">On The Water</div>
+      <h2>The Assist Disappears. The Foiling Doesn't.</h2>
+      <p>The assist engages exactly when you need it — and once you are on foil, it is gone. <strong>There is no towing sensation, no lingering drag, no compromise in feel.</strong> You get the lift, and then it is entirely your ride.</p>
+      <p>Where this system really proves itself is in marginal conditions — light wind, weak swell, or short-period waves. These are sessions most riders would typically skip. <strong>With assist, those days become some of the most productive and enjoyable sessions on the water.</strong></p>
+      <p>Planning speed is fast, and once airborne the experience is very close to unassisted foiling. The system does not create dependency — it creates access.</p>
+    </div>
+
+    <!-- RANKED ADDONS -->
+    <div class="review-section">
+      <div class="section-label">Gen 2 Addons Ranked</div>
+      <h2>Upgrades That Actually Matter</h2>
+      <p>Not all upgrades are created equal. Here are the addons ranked by how much they actually change the experience, starting with the ones we consider essential.</p>
+      <div class="ranked-list">
+        <div class="ranked-item">
+          <span class="rank-num">1</span>
+          <div>
+            <h4>Three-Blade Propeller</h4>
+            <p>More bite through the water column and smoother power delivery. The difference is most felt at lower speeds when you need the motor working hardest to get you up and riding.</p>
+          </div>
+        </div>
+        <div class="ranked-item">
+          <span class="rank-num">2</span>
+          <div>
+            <h4>High-Power Rotor/Stator</h4>
+            <p>Essential for heavier riders, those running smaller wings, or anyone on a smaller board. The increased torque bridges the gap where the standard motor starts to struggle.</p>
+          </div>
+        </div>
+        <div class="ranked-item">
+          <span class="rank-num">3</span>
+          <div>
+            <h4>Zip Pod</h4>
+            <p>The efficiency gains are real. For anyone not ready to commit to an integrated mast setup, it delivers much of that benefit at a fraction of the cost.</p>
+          </div>
+        </div>
+        <div class="ranked-item">
+          <span class="rank-num">4</span>
+          <div>
+            <h4>HP Battery</h4>
+            <p>More capacity means longer sessions and more aggressive assist without watching battery percentage drop mid-run. If you're only buying one addon, this is it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BATTERY LINEUP -->
+    <div class="review-section">
+      <div class="section-label">The Battery Lineup</div>
+      <h2>Choose Your Session</h2>
+      <p>The battery is the one variable that shapes your session length, weight, and available boost. All options are IP68 rated and built on the same proven Gen2 architecture.</p>
+      <div class="battery-grid">
+        <div class="battery-card">
+          <div class="battery-name">MAX Power</div>
+          <div class="battery-wh">498 Wh</div>
+          <p>Default recommendation for most riders. Best-in-class runtime and consistent power delivery without compromise. This is where most riders start.</p>
+        </div>
+        <div class="battery-card">
+          <div class="battery-name">MAX Sport</div>
+          <div class="battery-wh">332 Wh</div>
+          <p>Shorter and lighter, moving weight closer to the mast. Prone surfers and performance-focused riders appreciate the more natural board feel. Trade-off is reduced runtime.</p>
+        </div>
+        <div class="battery-card">
+          <div class="battery-name">MAX Travel</div>
+          <div class="battery-wh">356 Wh (3 modules)</div>
+          <p>The airline-compliant option. Includes a travel case and documentation for flying. Always confirm with your airline before travel.</p>
+        </div>
+        <div class="battery-card">
+          <div class="battery-name">MAX High Power</div>
+          <div class="battery-wh">594 Wh</div>
+          <p>Top end of performance. Paired with the HP motor, delivers roughly 40–45% more runtime and unlocks maximum boost capability. The difference is immediately noticeable.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RELIABILITY -->
+    <div class="review-section">
+      <div class="section-label">Reliability & Support</div>
+      <h2>Three Years, Zero Failures</h2>
+      <p>In three years of selling FoilDrive systems, <strong>we have not experienced a single system failure</strong> in our own use or with our direct customers to date. That is a remarkable track record for a product operating in saltwater at the intersection of electronics and high-performance sport.</p>
+      <p>On the rare occasions where questions have come up, <strong>FoilDrive's support team has been consistently excellent</strong> — fast responses, clear solutions, and no runaround. In an industry where after-sale support can be inconsistent, this stands out.</p>
+    </div>
+
+    <!-- WHAT TO BE AWARE OF -->
+    <div class="review-section">
+      <div class="section-label">What To Be Aware Of</div>
+      <h2>The Honest Trade-Offs</h2>
+      <div class="awareness-list">
+        <div class="awareness-item">There is added weight compared to unassisted foiling, especially with larger batteries. You will notice it most when carrying the board and during more technical maneuvers.</div>
+        <div class="awareness-item">Battery management becomes part of your routine — charging, transport, and session planning all matter.</div>
+        <div class="awareness-item">This is a premium system. While it delivers significant value, it is still an investment.</div>
+      </div>
+      <p style="margin-top:1rem;">None of these are deal-breakers, but they are part of the reality of adding assist.</p>
+    </div>
+
+    <!-- BOTTOM LINE -->
+    <div class="bottom-line">
+      <h2>Bottom Line</h2>
+      <p>After three years of daily use, customer feedback, and real-world testing, <strong>the FoilDrive Assist MAX has earned a top recommendation from The Foil Garage without hesitation.</strong></p>
+      <p>The concept is simple, the execution is refined, and the impact on progression is real. It lowers the barrier to entry for new riders while expanding what is possible for experienced ones.</p>
+      <p>If getting up on foil has been the challenge, this solves it. If you are already foiling and want more sessions, more waves, and more opportunities, this delivers.</p>
+      <p><strong>Three years in, we are still fully behind it — and so is every rider we have put on one.</strong></p>
+      <div class="disclaimer">The Foil Garage has been selling and riding the FoilDrive Assist MAX for three years as part of our ongoing product evaluation program. All opinions are entirely our own. We are an authorized FoilDrive dealer.</div>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="review-sidebar">
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-header"><h3>Our Verdict</h3></div>
+      <div class="sidebar-card-body">
+        <div class="verdict-score">
+          <span class="score-num">★★★★★</span>
+          <span class="score-label">Top Recommendation — 3 Years Running</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-header"><h3>Pros & Cons</h3></div>
+      <div class="sidebar-card-body">
+        <div class="pro-con-list">
+          <div class="pro-item"><span class="pro-dot">+</span> Zero system failures in 3 years</div>
+          <div class="pro-item"><span class="pro-dot">+</span> Works for beginners through expert riders</div>
+          <div class="pro-item"><span class="pro-dot">+</span> True assist feel — not eFoil</div>
+          <div class="pro-item"><span class="pro-dot">+</span> Adjustable motor height for any style</div>
+          <div class="pro-item"><span class="pro-dot">+</span> Excellent after-sales support</div>
+          <div class="pro-item"><span class="pro-dot">+</span> Multiple battery options for every need</div>
+          <div class="pro-item"><span class="pro-dot">+</span> Fits any board with foil tracks</div>
+          <div class="con-item"><span class="con-dot">−</span> Added weight vs unassisted foiling</div>
+          <div class="con-item"><span class="con-dot">−</span> Battery management required</div>
+          <div class="con-item"><span class="con-dot">−</span> Premium price point</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-header"><h3>Key Specs</h3></div>
+      <div class="sidebar-card-body">
+        <div class="spec-list">
+          <div class="spec-row"><span>System Weight</span><span>From 3.75 kg</span></div>
+          <div class="spec-row"><span>Voltage</span><span>40V</span></div>
+          <div class="spec-row"><span>Max Thrust</span><span>63.9 lb</span></div>
+          <div class="spec-row"><span>Battery Options</span><span>332–594 Wh</span></div>
+          <div class="spec-row"><span>Water Rating</span><span>IP68</span></div>
+          <div class="spec-row"><span>Board Fit</span><span>Universal track</span></div>
+          <div class="spec-row"><span>Years Tested</span><span>3 years</span></div>
+          <div class="spec-row"><span>Failures</span><span>Zero</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-header"><h3>Who Is This For?</h3></div>
+      <div class="sidebar-card-body">
+        <div class="who-list">
+          <div class="who-item">Complete beginners wanting their first flights fast</div>
+          <div class="who-item">Intermediate riders unlocking wave riding</div>
+          <div class="who-item">Advanced riders accessing more waves</div>
+          <div class="who-item">Anyone dealing with marginal conditions</div>
+          <div class="who-item">All foil disciplines — surf, wing, DW, kite</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="mailto:thefoilgarage@gmail.com" class="sidebar-cta">
+      <p>Ask Us About FoilDrive</p>
+      <span>Authorized dealer — 3 years experience</span>
+    </a>
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-header"><h3>Also In This Series</h3></div>
+      <div class="sidebar-card-body">
+        <a href="../reviews/foildrive-v3-controller.html" class="related-link">
+          <span>FoilDrive V3 Controller</span><span>→</span>
+        </a>
+        <a href="../reviews/foildrive-lr6-propeller.html" class="related-link">
+          <span>LR6 Propellers</span><span>→</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <a href="../index.html"><img src="../img/logo.jpg" alt="The Foil Garage" width="60" height="40"></a>
+  <div class="footer-links">
+    <a href="tel:5165151217">516-515-1217</a> · <a href="mailto:thefoilgarage@gmail.com">thefoilgarage@gmail.com</a> · Long Beach, NY
+  </div>
+  <div class="footer-copy">Premium Foil Equipment · Authorized FoilDrive Dealer · © 2026</div>
+</footer>
+
+
+</body>
+</html>

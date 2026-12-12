@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ensis Roger Parawing 3M &amp; 4M Review — The Foil Garage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --orange: #F5820A;
+    --orange-light: #FF9D2E;
+    --orange-dim: rgba(245,130,10,0.12);
+    --blue-deep: #1A3A6B;
+    --blue-mid: #2255A4;
+    --blue-bright: #3A8BC8;
+    --blue-dim: rgba(26,58,107,0.5);
+    --ink: #0D1B2A;
+    --ink-mid: #152235;
+    --ink-soft: #1E3048;
+    --salt: #F2EEE6;
+    --salt-mid: #D8D0C2;
+    --muted: #7A8EA8;
+    --white: #FFFFFF;
+    --gutter: clamp(0.75rem, 2.5vw, 2rem);
+    --max: 1400px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 400;
+    background: var(--ink);
+    color: var(--salt);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+/* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem var(--gutter);
+    background: rgba(13,27,42,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(245,130,10,0.2);
+    box-sizing: border-box;
+  }
+  .nav-logo img {
+    height: 52px;
+    width: auto;
+    display: block;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    background: var(--orange);
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    transition: background 0.2s;
+    border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--orange-light); }
+
+  
+.btn-primary {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    background: var(--orange);
+    padding: 0.85rem 2.2rem;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); }
+  .btn-ghost {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--salt);
+    border: 1px solid rgba(242,238,230,0.2);
+    padding: 0.85rem 2.2rem;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+/* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(245,130,10,0.1);
+    padding: 2rem var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  footer img { height: 40px; width: auto; }
+  .footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+  
+
+  .article-hero { padding: 8rem var(--gutter) 3rem; background: var(--ink-mid); border-bottom: 1px solid rgba(245,130,10,0.15); }
+  .crumbs { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.25rem; }
+  .crumbs a { color: var(--orange); text-decoration: none; }
+  .article-brand { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.25em; color: var(--orange); font-size: 0.95rem; }
+  .article-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1; letter-spacing: 0.03em; color: var(--white); margin: 0.4rem 0 1rem; }
+  .article-sub { color: var(--muted); max-width: 720px; font-size: 1.02rem; }
+  .article { padding: 3rem var(--gutter) 4rem; }
+  .article .wrap { max-width: 760px; margin: 0 auto; }
+  .article h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.8rem, 5vw, 2.4rem); letter-spacing: 0.04em; color: var(--white); margin: 3rem 0 1rem; padding-top: 2rem; border-top: 1px solid rgba(245,130,10,0.2); line-height: 1.05; }
+  .article h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.45rem; letter-spacing: 0.06em; color: var(--orange); margin: 2.2rem 0 0.6rem; }
+  .article p { font-size: 1.04rem; line-height: 1.8; color: var(--salt-mid); margin-bottom: 1.1rem; }
+  .article .takeaways { list-style: none; background: var(--ink-mid); border: 1px solid rgba(245,130,10,0.2); border-radius: 4px; padding: 1.1rem 1.4rem; margin: 0.5rem 0 1.5rem; }
+  .article .takeaways li { position: relative; padding: 0.35rem 0 0.35rem 1.4rem; color: var(--salt); line-height: 1.55; }
+  .article .takeaways li::before { content: ''; position: absolute; left: 0; top: 0.85rem; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+  .article-cta { margin-top: 3rem; padding: 2rem; background: var(--ink-mid); border: 1px solid rgba(245,130,10,0.2); border-radius: 4px; }
+  .article-cta h3 { margin-top: 0; }
+  .article-cta .btns { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+
+</style>
+<meta name="description" content="We&#x27;ve been putting the Ensis Roger Parawing through its paces across both the 3m and 4m sizes over multiple sessions, and the verdict is straightforward:…">
+<link rel="icon" href="../img/icon.png">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<nav class="site-nav">
+  <a href="../index.html" class="nav-logo"><img src="../img/logo.jpg" alt="The Foil Garage" width="78" height="52"></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../reviews.html" class="active" aria-current="page">Reviews</a></li>
+    <li><a href="../reviews/foildrive-assist-max.html">FoilDrive</a></li>
+    <li><a href="../demo.html">Demo</a></li>
+    <li><a href="../barg.html">BARG Calc</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+  <a href="tel:5165151217" class="nav-cta">516-515-1217</a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+</nav>
+<header class="article-hero">
+  <div class="wrap" style="max-width:760px;margin:0 auto;">
+    <div class="crumbs"><a href="../reviews.html">Reviews</a> / Ensis</div>
+    <div class="article-brand">Ensis</div>
+    <h1 class="article-title">Roger Parawing 3M &amp; 4M</h1>
+    <p class="article-sub">Independent review by The Foil Garage — gear we ride and sell.</p>
+  </div>
+</header>
+<main class="article">
+  <div class="wrap">
+      <h2>ENSIS ROGER PARAWING 3M &amp; 4M | Water TEST</h2>
+      <h3>Updated/Tested April 18-20th</h3>
+      <p>We&#x27;ve been putting the Ensis Roger Parawing through its paces across both the 3m and 4m sizes over multiple sessions, and the verdict is straightforward: this is a gutsy, capable parawing with real grunt, solid upwind performance, and durability that punches well above its price point — but it demands respect, and beginners should look elsewhere.</p>
+      <p>Out of the bag, the V2 makes a strong first statement. The bar is comfortable and well-finished with turned-up ends that sit naturally in the hand, and the grip inspires confidence from the first session. The standout feature at first glance is the B-line kill toggle — to our knowledge, the only one in the industry — which allows the rider to collapse and depower the canopy directly from the bar. The canopy itself is immediately striking for its weight and thickness. This is not a delicate race sail. It looks and feels genuinely built to last, and the bridle set matches that impression — medium abrasion compared to competitors and noticeably more robust than several other brands we&#x27;ve tested.</p>
+      <p>Ensis Roger has clearly prioritised longevity in the Roger Parawing. The canopy material is among the heaviest we&#x27;ve encountered across the six-plus parawings in our test rotation, and while that weight is barely perceptible when the wing is flying and loaded up, it becomes noticeable when the wing is collapsed and stowed — either packed into a pouch or carried in one hand on a downwind run. The upside is real: the canopy sheds water exceptionally well and offers meaningful resistance to damage, which matters when foils and canopies are sharing the same airspace. Bridle length sits in the middle of the pack — on the 4m we could reach the canopy in a single pull at 5&#x27;8&quot;, which is exactly where you want it. The B-line toggle is well-integrated into the overall system, though in practice we found ourselves reaching for it primarily on the beach to collapse an overpowered wing rather than on the water, where a turn downwind and slack on the A-lines handled the job cleanly every time.</p>
+      <p>On the water, the Roger Parawing means business. Initial grunt is exceptional — this wing pulls you out of the water with real authority, and upwind angles are competitive, sitting solidly in the middle of the field among its peers. Better than the BRMs we&#x27;ve tested, though not quite at the level of the F-One or Ozones for raw wind range per size. What defines this wing&#x27;s character — and what demands the rider&#x27;s full attention — is just how lively it is throughout the wind window. Bar angle management and A-line depower tuning are not optional here; they are constant, active inputs. Get your hand position wrong or let focus slip and the wing will back-stall quickly and without much warning. We rode both sizes with a harness system throughout testing, and we would consider that non-negotiable on this wing. For riders who are dialled in, the liveliness is engaging and the drive is rewarding. For anyone still building their parawing hours, it will be a bronco.</p>
+      <p>The Roger Parawing is built for intermediate to experienced parawingers who want a lively, high-drive wing, value serious construction, and are shopping with price point in mind. If that&#x27;s you, this is a genuinely strong option and worth a hard look. If you&#x27;re newer to parafoiling and want something more forgiving and predictable upwind, there are better choices — including several available on the used market at comparable price points to what the Ensis Roger costs new. The thick canopy and B-line toggle are real safety benefits, but sail characteristics will matter more to a beginner than either of those features.</p>
+      <p>The Ensis Roger Parawing is a functional, well-built wing that delivers where it counts for the right rider. It is not the wing we would personally reach for, but it fills a real gap in the market — durable construction, honest performance, and a price that makes it accessible. We&#x27;re looking forward to seeing what Ensis brings next.</p>
+      <h2>ENSIS ROGER PARAWING 3M &amp; 4M | BEACH TEST</h2>
+      <p>We got the 4m out on the beach today for a proper flight test. Wind was too light to get on the water, but more than enough to evaluate handling, stability, and behavior — and it did not disappoint.</p>
+      <h3>Quick Takeaways</h3>
+      <ul class="takeaways">
+      <li>Extremely stable overhead for its size</li>
+      <li>Smooth, controlled response in gusts (tips shed load effectively)</li>
+      <li>Excellent handle ergonomics and feedback</li>
+      <li>Packs down faster and easier than most in the category</li>
+      <li>Build quality and design details are immediately apparent</li>
+      <li>First Flight</li>
+      </ul>
+      <p>Getting the 4m in the air was straightforward. It launches easily and settles into a stable, predictable position overhead with minimal input. For a parawing of this size, the stability stands out immediately — it stays planted and composed even as conditions shift.</p>
+      <h3>The Handle</h3>
+      <p>The handle feels excellent in hand. The ergonomics translate directly into real use — comfortable, intentional, and highly communicative. You feel what the wing is doing without any vagueness or delay.</p>
+      <h3>Gust Response</h3>
+      <p>One detail worth highlighting: in small gusts, the wingtips visibly release excess power rather than transferring it directly into the bar. This is a deliberate and effective design choice. Instead of the rider absorbing every pressure spike, the wing sheds it passively, resulting in a noticeably smoother experience in variable conditions.</p>
+      <h3>Pack Down</h3>
+      <p>This is where the Roger Parawing really surprised us. Packing it away is fast and effortless — no wrestling the canopy, no fighting to compress it. It bunches down cleanly and quickly, which matters more than most people realize when you are resetting between sessions or packing up in a hurry.</p>
+      <h3>Where We Are</h3>
+      <p>We have not had this on the water yet, so this is strictly a land-based evaluation. That said, everything we saw reinforces that this is a thoughtfully engineered product with a strong focus on real-world usability.</p>
+      <p>Full on-water review coming once conditions line up.</p>
+      <h2>3M &amp; 4M | FIRST IMPRESSIONS (UNBOXING)</h2>
+      <p>Here at The Foil Garage, we see a wide range of product come through the shop. Ensis sent us both a 3m and 4m Roger Parawing for review, and from the moment we opened the box, the quality was immediately apparent.</p>
+      <h3>Quick Takeaways</h3>
+      <ul class="takeaways">
+      <li>Premium build quality throughout</li>
+      <li>Thoughtful, highly functional carry bag</li>
+      <li>Clean, intuitive line color coding</li>
+      <li>Lightweight canopy with durable feel</li>
+      <li>Hardware and fittings are top-tier</li>
+      <li>Packaging &amp; Presentation</li>
+      </ul>
+      <p>The carry bag immediately stands out. The material is heavy-duty and clearly built for long-term use — not a throwaway sack. It is spacious, making packing easy, and the pocket layout (two side pockets + front zip) is genuinely useful for leashes, hardware, and accessories.</p>
+      <p>Volume is generous — you could realistically fit multiple wings in one bag. For travel or multi-size sessions, that matters.</p>
+      <p>The pink and black canopy colorway looks sharp and well executed right out of the bag.</p>
+      <h3>Canopy &amp; Material</h3>
+      <p>The 3m comes in at 1 lb. 5 oz., which is very competitive. The ripstop canopy has a dense, taut feel that immediately inspires confidence. This is not a fragile-feeling wing.</p>
+      <p>A key design detail: the leading edge uses a scooped geometry to manage airflow rather than open cells that can take on water. For anyone who has struggled with water-filled parawings during relaunch, this is a meaningful improvement.</p>
+      <h3>Hardware &amp; Fittings</h3>
+      <p>The bar is a standout. Ergonomic, solid, and purpose-built. The center pull-through safety system is cleanly integrated, and the use of stainless Quicklinks is a quality touch — functional and easy to service.</p>
+      <p>Bridle lines are notably thin, which reduces drag and improves efficiency, especially in lighter wind.</p>
+      <h3>Color Coding &amp; Line Identification</h3>
+      <p>The line system is simple and effective. Front lines are light blue, with remaining lines in white. The EVA bar also uses color differentiation (blue/gray) to clearly indicate orientation.</p>
+      <p>This makes setup and sorting faster, especially in real-world conditions when things are wet or rushed.</p>
+      <h3>Included Accessories &amp; Details</h3>
+      <p>The wing ships with the bag and stickers, but the small details stand out — including the Swiss flag finishing. It reflects a level of pride in the product that carries through the entire design.</p>
+      <h3>What To Be Aware Of</h3>
+      <ul class="takeaways">
+      <li>No on-water feedback yet — performance under load still to be evaluated</li>
+      <li>Single-skin design will always have different behavior vs inflated wings (as expected)</li>
+      <li>Real-world relaunch and drift characteristics still to be tested</li>
+      <li>Bottom Line — Out of the Box</li>
+      </ul>
+      <p>Based on unboxing and initial handling, the Ensis Roger Parawing sits at the top end of this category in terms of build quality and design execution.</p>
+      <p>The materials inspire confidence, the hardware is premium, and the usability details show real thought behind the product.</p>
+      <p>We will reserve final judgment until both sizes are tested on the water, but early impressions are very strong.</p>
+      <p>The Foil Garage requested these wings from Ensis for independent review. As always, our impressions are entirely our own.</p>
+    <div class="article-cta">
+      <h3>Questions about this gear?</h3>
+      <p>We've ridden it. Call or email for a straight answer before you buy.</p>
+      <div class="btns">
+        <a class="btn-primary" href="tel:5165151217">Call 516-515-1217</a>
+        <a class="btn-ghost" href="mailto:thefoilgarage@gmail.com">Email Us</a>
+        <a class="btn-ghost" href="../reviews.html">All Reviews</a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <a href="../index.html"><img src="../img/logo.jpg" alt="The Foil Garage" width="60" height="40"></a>
+  <div class="footer-links">
+    <a href="tel:5165151217">516-515-1217</a> · <a href="mailto:thefoilgarage@gmail.com">thefoilgarage@gmail.com</a> · Long Beach, NY
+  </div>
+  <div class="footer-copy">Premium Foil Equipment · Authorized FoilDrive Dealer · © 2026</div>
+</footer>
+</body>
+</html>
